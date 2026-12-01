@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>별빛낭독달빛톡톡 | 행궁미디어문학 팟캐스트</title>
+<meta name="description" content="지역 작가를 모시고 문학과 삶에 대해 이야기를 나누는 팟캐스트, 별빛낭독달빛톡톡">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: 늦은 밤 라디오처럼 조용하고 따뜻하게
+     IDEA: 달빛 아래 펼쳐 둔 방송 편성표
+     PICTURE: 최신 회차 썸네일을 달밤 위에 크게
+     COLOUR and TYPE: 밤 남색 · 달빛 금색 · 한지 · 고운바탕 + 본고딕
+     LAYOUT: 머리줄 / 달밤 첫 화면(최신 회차) / 한지 위 회차 목록 / 꼬리말 */
+  :root{
+    --hanji:#f6f1e7; --hanji-deep:#ece4d3;
+    --ink:#2b2a28; --ink-soft:#5d5a54;
+    --night:#1d2340; --night-2:#2a3157;
+    --moon:#e9d9a8; --dancheong:#a8453a; --pine:#3f5a4a;
+    --line:rgba(43,42,40,.14);
+    --serif:'Gowun Batang', serif;
+    --sans:'Noto Sans KR', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--hanji);line-height:1.75;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* 머리줄 */
+  header{position:absolute;inset:0 0 auto 0;z-index:5}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--hanji)}
+  .home{font-size:.9rem;color:rgba(246,241,231,.8)}
+  .home:hover{color:var(--moon)}
+
+  /* 달밤 첫 화면 */
+  .hero{position:relative;overflow:hidden;color:var(--hanji);padding:130px 0 90px;
+    background:radial-gradient(ellipse at 82% 12%,rgba(233,217,168,.2),transparent 42%),
+               linear-gradient(180deg,var(--night) 0%,var(--night-2) 75%,#353b5c 100%)}
+  .moon{position:absolute;top:70px;right:9%;width:96px;height:96px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,#fbf3d6,var(--moon) 60%,#cdb877);box-shadow:0 0 80px 20px rgba(233,217,168,.22)}
+  .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.15}}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{font-size:.82rem;letter-spacing:.3em;color:var(--moon);margin-bottom:14px}
+  .hero h1{font-family:var(--serif);font-size:clamp(2.3rem,5.6vw,3.6rem);line-height:1.2;margin-bottom:14px}
+  .hero .sub{color:rgba(246,241,231,.85);font-size:1.05rem;max-width:560px}
+  .hero .ch{margin-top:6px;font-size:.9rem;color:rgba(246,241,231,.6)}
+
+  .latest{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:56px}
+  .thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#141a33}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .thumb:hover img{transform:scale(1.04)}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,12,28,.45))}
+  .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:64px;height:64px;border-radius:50%;
+    background:rgba(20,24,46,.72);border:1.5px solid rgba(233,217,168,.85);display:flex;align-items:center;justify-content:center;transition:.25s}
+  .play::before{content:"";margin-left:5px;border-left:18px solid var(--moon);border-top:11px solid transparent;border-bottom:11px solid transparent}
+  .thumb:hover .play{background:var(--dancheong);border-color:var(--dancheong)}
+  .thumb:hover .play::before{border-left-color:#fff}
+  .latest .thumb{box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .latest .play{width:84px;height:84px}
+  .latest .play::before{border-left-width:24px;border-top-width:14px;border-bottom-width:14px;margin-left:7px}
+  .tag{display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--night);background:var(--moon);padding:3px 10px;border-radius:2px}
+  .latest h2{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.35;margin:14px 0 6px}
+  .latest .guest{font-size:1.05rem;color:rgba(246,241,231,.85)}
+  .btn{display:inline-block;margin-top:26px;padding:12px 26px;border:1px solid var(--moon);color:var(--moon);border-radius:2px;font-size:.95rem;transition:.25s}
+  .btn:hover{background:var(--moon);color:var(--night)}
+
+  /* 회차 목록 */
+  .list{padding:90px 0 110px}
+  .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:34px;border-bottom:1px solid var(--ink);padding-bottom:16px}
+  .list-head h3{font-family:var(--serif);font-size:1.9rem}
+  .list-head .n{font-family:var(--sans);font-size:1rem;font-weight:500;color:var(--dancheong);margin-left:6px;vertical-align:middle}
+  .hero .total{font-weight:700;color:var(--moon)}
+  .eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}
+  .ep .thumb{margin-bottom:14px}
+  .ep .no{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--ink)}
+  .ep .no{display:block;font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--dancheong)}
+  .ep .ttl{display:block;font-family:var(--serif);font-size:1.12rem;font-weight:700;line-height:1.45;color:var(--ink);margin-top:2px}
+  .ep:hover .ttl{color:var(--dancheong)}
+  .ep .go{display:block;font-size:.85rem;color:var(--pine);margin-top:2px}
+
+  footer{background:var(--night);color:rgba(246,241,231,.7);padding:46px 0;font-size:.88rem}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  .foot b{font-family:var(--serif);font-size:1.2rem;color:var(--hanji);font-weight:700}
+  .foot a:hover{color:var(--moon)}
+
+  .thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--moon);font-size:1.4rem}
+
+  @media (max-width:860px){
+    .latest{grid-template-columns:1fr;gap:26px;margin-top:40px}
+    .eps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .moon{width:64px;height:64px;top:76px;right:7%}
+  }
+  @media (max-width:520px){
+    .eps{grid-template-columns:1fr}
+    .hero{padding:110px 0 70px}
+  }
+  @media (prefers-reduced-motion:reduce){.stars i{animation:none}.thumb img{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html">행궁미디어문학</a>
+    <a class="home" href="../index.html">← 홈으로</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="moon"></div>
+  <div class="stars" id="stars"></div>
+  <div class="wrap">
+    <p class="eyebrow">PODCAST</p>
+    <h1>별빛낭독달빛톡톡</h1>
+    <p class="sub">지역 작가를 모시고 문학과 삶에 대해 이야기를 나누는 팟캐스트입니다.</p>
+    <p class="ch">미디어문학TV · 유튜브 · <b class="total" id="total"></b></p>
+    <div class="latest" id="latest"></div>
+  </div>
+</section>
+
+<section class="list">
+  <div class="wrap">
+    <div class="list-head"><h3>지난 회차 <span class="n" id="count"></span></h3></div>
+    <div class="eps" id="eps"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>행궁미디어문학</b><br>오래된 이야기와 새로운 기술이 함께 자라는 곳</div>
+    <div><a href="mailto:mediamunhak@naver.com">mediamunhak@naver.com</a><br><a href="../index.html">← 홈으로</a></div>
+  </div>
+</footer>
+
+<script src="episodes.js"></script>
+<script>
+{
+  const list = (window.PODCAST || []).slice().sort((a, b) => b.ep - a.ep);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const okId = id => /^[A-Za-z0-9_-]{11}$/.test(id || '');
+  const url = id => 'https://www.youtube.com/watch?v=' + id;
+  const thumb = (e, big) =>
+    '<a class="thumb" href="' + url(e.id) + '" target="_blank" rel="noopener" aria-label="제' + esc(e.ep) + '회 유튜브에서 보기">' +
+    '<img src="https://i.ytimg.com/vi/' + e.id + '/hqdefault.jpg" alt="별빛낭독달빛톡톡 제' + esc(e.ep) + '회 썸네일" loading="' + (big ? 'eager' : 'lazy') + '"' +
+    ' onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'ph\',textContent:\'\'}))">' +
+    '<span class="play" aria-hidden="true"></span></a>';
+
+  const eps = list.filter(e => okId(e.id));
+  const top = eps[0];
+  if (top) {
+    document.getElementById('latest').innerHTML = thumb(top, true) +
+      '<div><span class="tag">최신 회차</span><h2>제' + esc(top.ep) + '회</h2>' +
+      (top.title ? '<p class="guest">' + esc(top.title) + '</p>' : '') +
+      '<a class="btn" href="' + url(top.id) + '" target="_blank" rel="noopener">유튜브에서 보기 →</a></div>';
+  }
+  const rest = eps.slice(1);
+  document.getElementById('total').textContent = '지금까지 ' + eps.length + '편';
+  document.getElementById('count').textContent = rest.length + '편';
+  document.getElementById('eps').innerHTML = rest.map(e =>
+    '<article class="ep">' + thumb(e) +
+    '<a href="' + url(e.id) + '" target="_blank" rel="noopener">' +
+    (e.title ? '<span class="no">제' + esc(e.ep) + '회</span><span class="ttl">' + esc(e.title) + '</span>'
+             : '<span class="ttl">제' + esc(e.ep) + '회</span>') +
+    '<span class="go">유튜브에서 보기 →</span></a></article>').join('');
+
+  const s = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const d = document.createElement('i');
+    d.style.left = Math.random() * 100 + '%'; d.style.top = Math.random() * 60 + '%';
+    d.style.animationDelay = (Math.random() * 4) + 's'; s.appendChild(d);
+  }
+}
+</script>
+</body>
+</html>

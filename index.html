@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>행궁미디어문학 | 오래된 이야기와 새로운 기술이 함께 자라는 곳</title>
+<meta name="description" content="행궁미디어문학 — 오래된 이야기와 새로운 기술이 함께 자라는 곳. 웹진 클숲, AI 수원화성, 북트레일러, 별빛낭독달빛톡톡, 북토크/북콘서트, 낭송·낭독, AI 미디어 창작교육, 인문학 교육.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hanji:#f6f1e7; --hanji-deep:#ece4d3;
+    --ink:#2b2a28; --ink-soft:#5d5a54;
+    --night:#1d2340; --night-2:#2a3157;
+    --moon:#e9d9a8; --dancheong:#a8453a; --pine:#3f5a4a;
+    --line:rgba(43,42,40,.14);
+    --serif:'Gowun Batang', serif;
+    --sans:'Noto Sans KR', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--hanji);line-height:1.8;word-break:keep-all}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:10;transition:background .3s, box-shadow .3s}
+  header.scrolled{background:rgba(246,241,231,.95);backdrop-filter:blur(6px);box-shadow:0 1px 0 var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:var(--serif);font-weight:700;font-size:1.25rem;color:var(--hanji);text-decoration:none;white-space:nowrap}
+  header.scrolled .logo{color:var(--ink)}
+  nav ul{display:flex;gap:34px;list-style:none}
+  nav a{color:rgba(246,241,231,.86);text-decoration:none;font-size:.92rem;white-space:nowrap}
+  nav a:hover{color:var(--moon)}
+  header.scrolled nav a{color:var(--ink)}
+  header.scrolled nav a:hover{color:var(--dancheong)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--hanji)}
+  header.scrolled .menu-btn{color:var(--ink)}
+
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;color:var(--hanji);
+    background:radial-gradient(ellipse at 78% 22%, rgba(233,217,168,.22), transparent 42%),
+               linear-gradient(180deg,var(--night) 0%,var(--night-2) 70%,#3a3f5e 100%)}
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .eyebrow{font-size:.82rem;letter-spacing:.32em;color:var(--moon);margin-bottom:20px}
+  .hero h1{position:relative;font-family:var(--serif);font-size:clamp(2.8rem,7vw,5rem);line-height:1.2;font-weight:700;margin-bottom:20px}
+  .hero .tagline{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.55rem);color:rgba(246,241,231,.9);margin-bottom:40px}
+  .btn{display:inline-block;padding:12px 26px;border:1px solid var(--moon);color:var(--moon);text-decoration:none;border-radius:2px;font-size:.95rem;transition:.25s}
+  .btn:hover{background:var(--moon);color:var(--night)}
+
+
+  /* 첫 화면 모션 */
+  #sky{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .moon{position:absolute;top:13%;right:11%;width:116px;height:116px;border-radius:50%;z-index:1;
+    background:radial-gradient(circle at 40% 40%,#fbf3d6,var(--moon) 60%,#cdb877);
+    box-shadow:0 0 90px 24px rgba(233,217,168,.22);animation:rise 3.2s cubic-bezier(.2,.7,.2,1) .2s both}
+  @keyframes rise{from{transform:translateY(90px);opacity:0;box-shadow:0 0 0 0 rgba(233,217,168,0)}}
+  .hero h1 .ch{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(16px);animation:ch 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes ch{to{opacity:1;filter:blur(0);transform:none}}
+  .hero h1.lit{text-shadow:0 0 28px rgba(233,217,168,.35)}
+  .hero h1{transition:text-shadow 2s}
+  .fade{opacity:0;transform:translateY(10px);animation:fd 1.4s ease forwards}
+  @keyframes fd{to{opacity:1;transform:none}}
+  .hero.static .moon,.hero.static .ch,.hero.static .fade{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+
+  section{padding:110px 0}
+  .sec-label{font-size:.8rem;letter-spacing:.28em;color:var(--dancheong);margin-bottom:12px}
+  h2{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.45;margin-bottom:22px}
+  .lead{color:var(--ink-soft);max-width:660px;font-size:1.03rem}
+
+  .intro{padding:90px 0;text-align:center}
+  .intro p{font-family:var(--serif);font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:2;max-width:760px;margin:0 auto}
+
+  #klsoop{position:relative;overflow:hidden;color:var(--hanji);padding-bottom:300px;
+    background:radial-gradient(ellipse at 75% 18%,rgba(233,217,168,.16),transparent 45%),
+               linear-gradient(180deg,#1b2742 0%,#1f3a44 45%,#26493f 100%)}
+  #klsoop .wrap{position:relative;z-index:2}
+  .forest{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;z-index:1}
+  .flies{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .flies i{position:absolute;width:4px;height:4px;border-radius:50%;background:#eef25a;box-shadow:0 0 10px 3px rgba(238,242,90,.55);opacity:0;animation:fly 10s ease-in-out infinite}
+  @keyframes fly{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}50%{opacity:.3;transform:translate(24px,-30px)}75%{opacity:.85}100%{opacity:0;transform:translate(-10px,-60px)}}
+  @media (prefers-reduced-motion: reduce){.flies i{animation:none;opacity:.6}}
+  #klsoop .sec-label{color:var(--moon)}
+  #klsoop .lead{color:rgba(246,241,231,.84)}
+  #klsoop .sec-label{letter-spacing:.08em;font-size:.92rem}
+  .zine-title{font-size:clamp(2.2rem,4.6vw,3.3rem);margin-bottom:14px}
+  .zine-sub{font-size:1.25rem;color:rgba(246,241,231,.92)}
+  .zine-sub b{color:#eef25a;font-weight:700;font-size:1.3em;text-shadow:0 0 14px rgba(238,242,90,.45)}
+  .zine-words li:not(:last-child) b{color:#eef25a;text-shadow:0 0 14px rgba(238,242,90,.35)}
+  .zine{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .zine-words{list-style:none;border-top:1px solid rgba(246,241,231,.25)}
+  .zine-words li{display:grid;grid-template-columns:64px 1fr;align-items:baseline;gap:10px;padding:18px 0;border-bottom:1px solid rgba(246,241,231,.25)}
+  .zine-words b{font-family:var(--serif);font-size:2rem;color:var(--moon);line-height:1}
+  .zine-words em{font-style:normal;font-size:.78rem;letter-spacing:.15em;color:rgba(246,241,231,.6)}
+  .zine-words span{font-size:1.1rem;font-weight:500;color:#fbf7ec;letter-spacing:.01em;text-shadow:0 1px 8px rgba(10,20,25,.45)}
+
+  #programs{background:var(--hanji-deep)}
+  .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:48px}
+  .card{grid-column:span 2;background:var(--hanji);padding:34px 30px;border:1px solid var(--line);border-radius:3px;transition:transform .25s, box-shadow .25s;scroll-margin-top:90px}
+  .card.wide{grid-column:span 3}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(29,35,64,.08)}
+  .card .tag{font-size:.74rem;letter-spacing:.16em;color:var(--dancheong)}
+  .card h3{font-family:var(--serif);font-size:1.3rem;margin:8px 0 12px;line-height:1.45}
+  .card p{color:var(--ink-soft);font-size:.94rem}
+  .card a.more{display:inline-block;margin-top:16px;font-size:.88rem;color:var(--pine);text-decoration:none;border-bottom:1px solid currentColor}
+
+
+  /* 하위 메뉴 */
+  nav li{position:relative}
+  nav .sub{position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,6px);min-width:190px;background:var(--hanji);border-radius:3px;
+    box-shadow:0 12px 30px rgba(29,35,64,.18);padding:10px 0;opacity:0;visibility:hidden;transition:.22s}
+  nav .sub::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+  nav li:hover .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  nav .sub a{display:block;padding:9px 20px;color:var(--ink)!important;font-size:.9rem}
+  nav .sub a:hover{background:var(--hanji-deep);color:var(--dancheong)!important}
+
+  /* 프로그램 묶음 */
+  .group{display:grid;grid-template-columns:230px 1fr;gap:40px;padding:52px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+  #programs .reveal + .group{margin-top:44px}
+  .g-en{font-size:.74rem;letter-spacing:.18em;color:var(--dancheong)}
+  .g-head h3{font-family:var(--serif);font-size:1.6rem;margin:6px 0 8px}
+  .g-head p{color:var(--ink-soft);font-size:.93rem}
+  .g-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .g-cards .card{grid-column:auto}
+  .pod-meta{margin-top:14px;font-size:.88rem;color:var(--ink-soft);line-height:1.6}
+  .pod-count{display:inline-block;background:var(--dancheong);color:#fff;font-weight:500;font-size:.8rem;padding:2px 10px;border-radius:999px;margin-right:6px}
+  .pod-new{display:block;margin-top:6px}
+  .pod-new b{color:var(--ink);font-weight:500}
+  .card-list{list-style:none;color:var(--ink-soft);font-size:.94rem}
+  .card-list li{padding-left:14px;position:relative}
+  .card-list li::before{content:'';position:absolute;left:0;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--dancheong)}
+  .card h4{font-family:var(--serif);font-size:1.22rem;margin:8px 0 10px;line-height:1.45}
+
+  .news{list-style:none;margin-top:40px;border-top:1px solid var(--ink)}
+  .news li{display:grid;grid-template-columns:110px 1fr auto;gap:20px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line)}
+  .news li a{text-decoration:none;color:inherit}
+  .news li a.cat{justify-self:start;padding:2px 10px;margin-left:-10px;border-radius:999px;transition:background .2s}
+  .news li a.cat:hover{background:var(--dancheong);color:#fff}
+  .news li a.ttl:hover{color:var(--dancheong);text-decoration:underline;text-underline-offset:4px}
+  .news .cat{font-size:.8rem;color:var(--dancheong);letter-spacing:.08em}
+  .news .ttl{font-family:var(--serif);font-size:1.08rem}
+  .news .date{font-size:.85rem;color:var(--ink-soft)}
+  .news-more{margin-top:28px;text-align:right}
+  .news-more a{color:var(--pine);font-size:.9rem;text-decoration:none;border-bottom:1px solid currentColor}
+
+  footer{background:var(--night);color:rgba(246,241,231,.75);padding:70px 0 34px}
+  .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+  .foot .name{font-family:var(--serif);font-size:1.4rem;color:var(--hanji);margin-bottom:6px}
+  .foot .tl{font-size:.92rem;color:var(--moon)}
+  .foot h5{font-size:.8rem;letter-spacing:.2em;color:var(--moon);margin-bottom:12px;font-weight:500}
+  .foot ul{list-style:none;font-size:.9rem;line-height:2}
+  .foot a{text-decoration:none}
+  .foot a:hover{color:var(--moon)}
+  .copy{margin-top:50px;padding-top:22px;border-top:1px solid rgba(246,241,231,.15);font-size:.8rem;color:rgba(246,241,231,.45)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--hanji);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+    nav ul.open{display:flex}
+    nav ul a{display:block;padding:14px 24px;color:var(--ink)!important}
+    nav .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;background:none;padding:0 0 8px;min-width:0}
+    nav .sub::before{display:none}
+    nav li:hover .sub{transform:none}
+    nav .sub a:hover{background:none}
+    nav .sub a{padding:7px 40px;font-size:.88rem;color:var(--ink-soft)!important}
+    nav ul{max-height:calc(100vh - 70px);overflow:auto}
+  }
+  @media (max-width:860px){
+    .moon{width:72px!important;height:72px!important;top:11%!important}
+    .zine,.foot{grid-template-columns:1fr;gap:40px}
+    #klsoop{padding-bottom:230px}
+    .forest{height:230px}
+    .cards{grid-template-columns:1fr}
+    .group{grid-template-columns:1fr;gap:22px}
+    .g-cards{grid-template-columns:1fr}
+    .card,.card.wide{grid-column:auto}
+    .news li{grid-template-columns:1fr;gap:4px}
+    section{padding:80px 0}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap bar">
+    <a href="#" class="logo">행궁미디어문학</a>
+    <nav>
+      <button class="menu-btn" aria-label="메뉴 열기">☰</button>
+      <ul>
+        <li><a href="webzine/index.html">웹진 클숲</a></li>
+        <li><a href="#media">영상</a>
+          <div class="sub"><a href="#hwaseong">AI 수원화성</a><a href="#booktrailer">북트레일러</a></div></li>
+        <li><a href="podcast/index.html">팟캐스트</a></li>
+        <li><a href="#events">행사</a>
+          <div class="sub"><a href="#booktalk">북토크/북콘서트</a><a href="#recitation">낭송·낭독</a></div></li>
+        <li><a href="#learn">교육</a>
+          <div class="sub"><a href="#education">AI 미디어 창작교육</a><a href="#humanities">인문학 교육</a></div></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="moon"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow fade" style="animation-delay:3s">HAENGGUNG MEDIA LITERATURE</p>
+    <h1 id="title">행궁미디어문학</h1>
+    <p class="tagline fade" style="animation-delay:4.7s">오래된 이야기와 새로운 기술이 함께 자라는 곳</p>
+    <a href="#klsoop" class="btn fade" style="animation-delay:5.4s">둘러보기</a>
+  </div>
+</section>
+
+<div class="intro reveal">
+  <div class="wrap">
+    <p>수원에서 읽고, 말하고, 만들고, 배웁니다.<br>책과 역사, 예술과 삶의 이야기를 AI와 미디어라는 새 도구로 다시 만나며, 이웃과 함께 천천히 성장합니다.</p>
+  </div>
+</div>
+
+<section id="klsoop">
+  <svg class="forest" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#2c5150" opacity=".55" d="M17.0 200.9L32.9 255.1L1.1 255.1ZM17.0 224.1L36.7 278.4L-2.7 278.4ZM17.0 247.4L40.4 301.6L-6.4 301.6ZM17.0 270.6L44.1 324.8L-10.1 324.8ZM14.3 317.1h5.4V330h-5.4ZM30.8 236.9L42.3 276.0L19.3 276.0ZM30.8 253.6L45.0 292.7L16.6 292.7ZM30.8 270.4L47.7 309.5L13.9 309.5ZM30.8 287.2L50.4 326.3L11.2 326.3ZM28.8 320.7h3.9V330h-3.9ZM48.2 186.5L65.9 246.8L30.5 246.8ZM48.2 212.4L70.0 272.6L26.3 272.6ZM48.2 238.2L74.1 298.4L22.2 298.4ZM48.2 264.0L78.3 324.3L18.0 324.3ZM45.1 315.7h6.0V330h-6.0ZM50.6 178.8L69.2 242.3L31.9 242.3ZM50.6 206.0L73.6 269.5L27.6 269.5ZM50.6 233.3L78.0 296.7L23.2 296.7ZM50.6 260.5L82.3 324.0L18.8 324.0ZM47.4 314.9h6.3V330h-6.3ZM55.4 194.2L72.2 251.2L38.7 251.2ZM55.4 218.6L76.1 275.7L34.8 275.7ZM55.4 243.1L80.0 300.1L30.8 300.1ZM55.4 267.5L84.0 324.6L26.9 324.6ZM52.6 316.4h5.7V330h-5.7ZM66.2 170.0L85.9 237.2L46.4 237.2ZM66.2 198.8L90.5 266.0L41.8 266.0ZM66.2 227.6L95.2 294.8L37.2 294.8ZM66.2 256.4L99.8 323.6L32.6 323.6ZM62.8 314.0h6.7V330h-6.7ZM70.1 214.9L84.3 263.2L55.9 263.2ZM70.1 235.6L87.6 284.0L52.6 284.0ZM70.1 256.3L91.0 304.7L49.3 304.7ZM70.1 277.1L94.3 325.4L45.9 325.4ZM67.7 318.5h4.8V330h-4.8ZM97.9 184.4L115.9 245.5L79.9 245.5ZM97.9 210.6L120.1 271.8L75.7 271.8ZM97.9 236.8L124.3 298.0L71.5 298.0ZM97.9 263.0L128.5 324.2L67.3 324.2ZM94.8 315.4h6.1V330h-6.1ZM139.0 192.5L156.0 250.2L122.1 250.2ZM139.0 217.2L160.0 275.0L118.1 275.0ZM139.0 242.0L164.0 299.7L114.1 299.7ZM139.0 266.7L167.9 324.5L110.2 324.5ZM136.2 316.2h5.8V330h-5.8ZM139.5 193.6L156.3 250.9L122.6 250.9ZM139.5 218.2L160.2 275.4L118.7 275.4ZM139.5 242.7L164.2 300.0L114.8 300.0ZM139.5 267.3L168.1 324.5L110.8 324.5ZM136.6 316.4h5.7V330h-5.7ZM148.2 203.5L163.8 256.6L132.6 256.6ZM148.2 226.3L167.4 279.4L128.9 279.4ZM148.2 249.0L171.1 302.2L125.3 302.2ZM148.2 271.8L174.7 324.9L121.6 324.9ZM145.5 317.4h5.3V330h-5.3ZM179.3 172.8L198.7 238.8L159.9 238.8ZM179.3 201.1L203.2 267.1L155.3 267.1ZM179.3 229.4L207.7 295.4L150.8 295.4ZM179.3 257.7L212.3 323.7L146.3 323.7ZM176.0 314.3h6.6V330h-6.6ZM189.3 164.4L209.7 234.0L168.9 234.0ZM189.3 194.2L214.5 263.8L164.1 263.8ZM189.3 224.0L219.3 293.6L159.3 293.6ZM189.3 253.8L224.1 323.4L154.5 323.4ZM185.8 313.4h7.0V330h-7.0ZM191.0 202.1L206.8 255.8L175.2 255.8ZM191.0 225.1L210.5 278.8L171.5 278.8ZM191.0 248.1L214.2 301.9L167.8 301.9ZM191.0 271.2L217.9 324.9L164.2 324.9ZM188.3 317.2h5.4V330h-5.4ZM234.7 186.9L252.4 247.0L217.0 247.0ZM234.7 212.6L256.5 272.7L212.9 272.7ZM234.7 238.4L260.6 298.5L208.8 298.5ZM234.7 264.2L264.8 324.3L204.6 324.3ZM231.7 315.7h6.0V330h-6.0ZM273.1 235.1L284.8 275.0L261.4 275.0ZM273.1 252.2L287.5 292.1L258.6 292.1ZM273.1 269.3L290.2 309.1L255.9 309.1ZM273.1 286.4L293.0 326.2L253.1 326.2ZM271.1 320.5h4.0V330h-4.0ZM299.3 183.9L317.4 245.3L281.3 245.3ZM299.3 210.2L321.6 271.6L277.1 271.6ZM299.3 236.5L325.8 297.9L272.9 297.9ZM299.3 262.8L330.0 324.2L268.6 324.2ZM296.3 315.4h6.1V330h-6.1ZM331.0 188.2L348.5 247.8L313.5 247.8ZM331.0 213.7L352.6 273.3L309.4 273.3ZM331.0 239.3L356.7 298.8L305.3 298.8ZM331.0 264.8L360.8 324.3L301.3 324.3ZM328.0 315.8h6.0V330h-6.0ZM397.7 160.6L418.6 231.7L376.8 231.7ZM397.7 191.1L423.5 262.2L371.9 262.2ZM397.7 221.6L428.4 292.7L367.0 292.7ZM397.7 252.1L433.2 323.2L362.1 323.2ZM394.1 313.1h7.1V330h-7.1ZM400.2 174.2L419.4 239.7L381.0 239.7ZM400.2 202.3L423.9 267.7L376.5 267.7ZM400.2 230.3L428.4 295.7L372.0 295.7ZM400.2 258.4L432.9 323.8L367.5 323.8ZM396.9 314.4h6.5V330h-6.5ZM415.6 217.2L429.6 264.6L401.7 264.6ZM415.6 237.5L432.8 284.9L398.5 284.9ZM415.6 257.8L436.1 305.2L395.2 305.2ZM415.6 278.1L439.3 325.5L392.0 325.5ZM413.3 318.7h4.7V330h-4.7ZM428.9 209.1L443.8 259.9L414.0 259.9ZM428.9 230.9L447.3 281.7L410.5 281.7ZM428.9 252.6L450.8 303.4L407.0 303.4ZM428.9 274.4L454.3 325.2L403.5 325.2ZM426.4 317.9h5.1V330h-5.1ZM437.5 186.5L455.2 246.8L419.8 246.8ZM437.5 212.3L459.4 272.6L415.7 272.6ZM437.5 238.2L463.5 298.4L411.5 298.4ZM437.5 264.0L467.6 324.3L407.4 324.3ZM434.5 315.7h6.0V330h-6.0ZM452.2 238.2L463.6 276.8L440.9 276.8ZM452.2 254.7L466.2 293.3L438.2 293.3ZM452.2 271.2L468.9 309.8L435.6 309.8ZM452.2 287.8L471.5 326.3L432.9 326.3ZM450.3 320.8h3.9V330h-3.9ZM515.8 203.1L531.5 256.4L500.2 256.4ZM515.8 225.9L535.2 279.2L496.5 279.2ZM515.8 248.8L538.8 302.1L492.9 302.1ZM515.8 271.6L542.5 324.9L489.2 324.9ZM513.2 317.3h5.3V330h-5.3ZM526.0 226.6L538.8 270.0L513.3 270.0ZM526.0 245.2L541.8 288.6L510.3 288.6ZM526.0 263.8L544.8 307.2L507.3 307.2ZM526.0 282.4L547.8 325.9L504.3 325.9ZM523.9 319.7h4.3V330h-4.3ZM563.0 230.6L575.2 272.4L550.7 272.4ZM563.0 248.5L578.1 290.3L547.8 290.3ZM563.0 266.4L581.0 308.1L545.0 308.1ZM563.0 284.3L583.8 326.0L542.1 326.0ZM560.9 320.1h4.2V330h-4.2ZM595.5 235.3L607.2 275.1L583.9 275.1ZM595.5 252.3L610.0 292.1L581.1 292.1ZM595.5 269.4L612.7 309.2L578.4 309.2ZM595.5 286.4L615.4 326.2L575.7 326.2ZM593.6 320.5h4.0V330h-4.0ZM605.3 178.5L624.0 242.2L586.6 242.2ZM605.3 205.8L628.3 269.4L582.2 269.4ZM605.3 233.1L632.7 296.7L577.8 296.7ZM605.3 260.3L637.1 323.9L573.5 323.9ZM602.1 314.9h6.4V330h-6.4ZM609.9 229.7L622.3 271.8L597.6 271.8ZM609.9 247.7L625.2 289.9L594.7 289.9ZM609.9 265.8L628.1 307.9L591.8 307.9ZM609.9 283.8L631.0 326.0L588.9 326.0ZM607.8 320.0h4.2V330h-4.2ZM619.1 220.2L632.7 266.3L605.6 266.3ZM619.1 240.0L635.9 286.1L602.4 286.1ZM619.1 259.7L639.0 305.8L599.3 305.8ZM619.1 279.5L642.2 325.6L596.1 325.6ZM616.8 319.0h4.6V330h-4.6ZM648.8 208.7L663.8 259.7L633.9 259.7ZM648.8 230.6L667.3 281.5L630.4 281.5ZM648.8 252.4L670.8 303.3L626.9 303.3ZM648.8 274.2L674.3 325.1L623.4 325.1ZM646.3 317.9h5.1V330h-5.1ZM731.3 170.3L751.0 237.4L711.6 237.4ZM731.3 199.0L755.6 266.1L707.0 266.1ZM731.3 227.8L760.2 294.9L702.4 294.9ZM731.3 256.5L764.8 323.6L697.8 323.6ZM727.9 314.0h6.7V330h-6.7ZM758.3 233.6L770.2 274.1L746.4 274.1ZM758.3 250.9L773.0 291.4L743.6 291.4ZM758.3 268.3L775.8 308.8L740.8 308.8ZM758.3 285.6L778.6 326.1L738.0 326.1ZM756.3 320.4h4.1V330h-4.1ZM774.5 204.1L790.1 257.0L759.0 257.0ZM774.5 226.7L793.7 279.6L755.4 279.6ZM774.5 249.4L797.4 302.3L751.7 302.3ZM774.5 272.1L801.0 325.0L748.1 325.0ZM771.9 317.4h5.3V330h-5.3ZM792.6 196.0L809.1 252.3L776.0 252.3ZM792.6 220.2L813.0 276.4L772.2 276.4ZM792.6 244.3L816.8 300.5L768.3 300.5ZM792.6 268.4L820.7 324.6L764.4 324.6ZM789.8 316.6h5.6V330h-5.6ZM833.1 169.3L852.9 236.8L813.3 236.8ZM833.1 198.3L857.6 265.7L808.7 265.7ZM833.1 227.2L862.2 294.7L804.0 294.7ZM833.1 256.1L866.9 323.6L799.4 323.6ZM829.7 313.9h6.7V330h-6.7ZM837.2 174.5L856.4 239.8L818.0 239.8ZM837.2 202.5L860.9 267.8L813.5 267.8ZM837.2 230.5L865.4 295.8L809.0 295.8ZM837.2 258.5L869.9 323.8L804.5 323.8ZM833.9 314.4h6.5V330h-6.5ZM844.0 170.9L863.7 237.7L824.4 237.7ZM844.0 199.5L868.3 266.4L819.8 266.4ZM844.0 228.2L872.9 295.0L815.2 295.0ZM844.0 256.8L877.4 323.6L810.6 323.6ZM840.7 314.1h6.7V330h-6.7ZM850.1 217.7L863.9 264.9L836.2 264.9ZM850.1 237.9L867.1 285.1L833.0 285.1ZM850.1 258.1L870.4 305.3L829.7 305.3ZM850.1 278.4L873.6 325.5L826.5 325.5ZM847.7 318.8h4.7V330h-4.7ZM913.7 206.8L928.9 258.5L898.5 258.5ZM913.7 229.0L932.5 280.7L894.9 280.7ZM913.7 251.1L936.0 302.9L891.4 302.9ZM913.7 273.3L939.6 325.1L887.8 325.1ZM911.1 317.7h5.2V330h-5.2ZM931.1 211.3L945.8 261.2L916.5 261.2ZM931.1 232.7L949.2 282.5L913.1 282.5ZM931.1 254.0L952.6 303.9L909.6 303.9ZM931.1 275.4L956.1 325.3L906.2 325.3ZM928.7 318.1h5.0V330h-5.0ZM949.4 169.3L969.3 236.8L929.6 236.8ZM949.4 198.2L973.9 265.7L924.9 265.7ZM949.4 227.1L978.5 294.6L920.3 294.6ZM949.4 256.1L983.2 323.6L915.7 323.6ZM946.0 313.9h6.8V330h-6.8ZM994.2 163.4L1014.8 233.4L973.7 233.4ZM994.2 193.4L1019.6 263.4L968.8 263.4ZM994.2 223.4L1024.4 293.3L964.0 293.3ZM994.2 253.4L1029.2 323.3L959.2 323.3ZM990.7 313.3h7.0V330h-7.0ZM1022.5 227.9L1035.1 270.8L1009.9 270.8ZM1022.5 246.3L1038.0 289.2L1006.9 289.2ZM1022.5 264.7L1041.0 307.5L1004.0 307.5ZM1022.5 283.0L1043.9 325.9L1001.0 325.9ZM1020.3 319.8h4.3V330h-4.3ZM1068.8 225.9L1081.6 269.6L1055.9 269.6ZM1068.8 244.6L1084.6 288.4L1052.9 288.4ZM1068.8 263.4L1087.6 307.1L1049.9 307.1ZM1068.8 282.1L1090.6 325.8L1046.9 325.8ZM1066.6 319.6h4.4V330h-4.4ZM1110.9 221.4L1124.2 267.0L1097.5 267.0ZM1110.9 241.0L1127.4 286.6L1094.3 286.6ZM1110.9 260.5L1130.5 306.1L1091.2 306.1ZM1110.9 280.1L1133.7 325.7L1088.1 325.7ZM1108.6 319.1h4.6V330h-4.6ZM1167.5 221.3L1180.9 267.0L1154.1 267.0ZM1167.5 240.9L1184.0 286.5L1150.9 286.5ZM1167.5 260.5L1187.1 306.1L1147.8 306.1ZM1167.5 280.0L1190.3 325.7L1144.6 325.7ZM1165.2 319.1h4.6V330h-4.6ZM1200.5 201.2L1216.4 255.3L1184.6 255.3ZM1200.5 224.4L1220.1 278.5L1180.9 278.5ZM1200.5 247.6L1223.8 301.7L1177.2 301.7ZM1200.5 270.8L1227.6 324.8L1173.5 324.8ZM1197.8 317.1h5.4V330h-5.4ZM1216.8 192.9L1233.7 250.5L1199.9 250.5ZM1216.8 217.6L1237.7 275.1L1195.9 275.1ZM1216.8 242.2L1241.7 299.8L1192.0 299.8ZM1216.8 266.9L1245.6 324.5L1188.0 324.5ZM1213.9 316.3h5.8V330h-5.8ZM1264.9 219.0L1278.6 265.6L1251.2 265.6ZM1264.9 239.0L1281.8 285.6L1248.0 285.6ZM1264.9 258.9L1285.0 305.6L1244.8 305.6ZM1264.9 278.9L1288.2 325.6L1241.6 325.6ZM1262.5 318.9h4.7V330h-4.7ZM1290.2 239.7L1301.4 277.6L1279.1 277.6ZM1290.2 255.9L1304.0 293.9L1276.5 293.9ZM1290.2 272.2L1306.6 310.1L1273.8 310.1ZM1290.2 288.4L1309.2 326.4L1271.2 326.4ZM1288.3 321.0h3.8V330h-3.8ZM1400.5 206.5L1415.8 258.4L1385.3 258.4ZM1400.5 228.7L1419.3 280.6L1381.7 280.6ZM1400.5 250.9L1422.9 302.8L1378.1 302.8ZM1400.5 273.2L1426.5 325.1L1374.6 325.1ZM1397.9 317.6h5.2V330h-5.2ZM1443.9 210.5L1458.7 260.7L1429.2 260.7ZM1443.9 232.0L1462.1 282.2L1425.7 282.2ZM1443.9 253.5L1465.6 303.7L1422.3 303.7ZM1443.9 275.0L1469.0 325.2L1418.8 325.2ZM1441.4 318.0h5.0V330h-5.0ZM1449.9 194.7L1466.6 251.5L1433.2 251.5ZM1449.9 219.0L1470.5 275.9L1429.3 275.9ZM1449.9 243.4L1474.4 300.2L1425.4 300.2ZM1449.9 267.8L1478.3 324.6L1421.5 324.6ZM1447.0 316.5h5.7V330h-5.7ZM0 328H1440V400H0Z"/><path fill="#1f3a39" opacity=".85" d="M-39.6 157.1L-14.6 242.3L-64.7 242.3ZM-39.6 193.6L-8.8 278.8L-70.5 278.8ZM-39.6 230.2L-2.9 315.4L-76.4 315.4ZM-39.6 266.7L3.0 351.9L-82.3 351.9ZM-43.9 339.7h8.5V360h-8.5ZM-1.2 223.9L15.6 281.0L-18.0 281.0ZM-1.2 248.4L19.5 305.5L-22.0 305.5ZM-1.2 272.9L23.4 330.0L-25.9 330.0ZM-1.2 297.4L27.4 354.6L-29.8 354.6ZM-4.1 346.4h5.7V360h-5.7ZM39.9 237.7L55.0 289.1L24.8 289.1ZM39.9 259.7L58.5 311.1L21.3 311.1ZM39.9 281.7L62.1 333.1L17.8 333.1ZM39.9 303.7L65.6 355.1L14.2 355.1ZM37.3 347.8h5.1V360h-5.1ZM42.1 144.9L68.6 235.2L15.5 235.2ZM42.1 183.6L74.8 274.0L9.3 274.0ZM42.1 222.3L81.0 312.7L3.1 312.7ZM42.1 261.1L87.2 351.4L-3.1 351.4ZM37.6 338.5h9.0V360h-9.0ZM54.6 187.2L75.9 259.8L33.3 259.8ZM54.6 218.3L80.9 290.9L28.3 290.9ZM54.6 249.4L85.9 322.0L23.3 322.0ZM54.6 280.5L90.9 353.1L18.3 353.1ZM51.0 342.7h7.3V360h-7.3ZM62.4 225.3L79.0 281.9L45.8 281.9ZM62.4 249.6L82.9 306.1L41.9 306.1ZM62.4 273.8L86.8 330.4L38.0 330.4ZM62.4 298.1L90.6 354.6L34.1 354.6ZM59.5 346.5h5.7V360h-5.7ZM90.5 185.7L112.1 258.9L69.0 258.9ZM90.5 217.1L117.1 290.3L64.0 290.3ZM90.5 248.4L122.1 321.7L59.0 321.7ZM90.5 279.8L127.2 353.0L53.9 353.0ZM86.9 342.6h7.3V360h-7.3ZM114.2 237.3L129.4 288.8L99.1 288.8ZM114.2 259.4L132.9 310.9L95.5 310.9ZM114.2 281.5L136.5 333.0L92.0 333.0ZM114.2 303.6L140.0 355.1L88.5 355.1ZM111.6 347.7h5.2V360h-5.2ZM115.3 187.2L136.6 259.8L94.0 259.8ZM115.3 218.3L141.6 290.9L89.0 290.9ZM115.3 249.4L146.6 322.0L84.0 322.0ZM115.3 280.5L151.6 353.1L79.0 353.1ZM111.7 342.7h7.3V360h-7.3ZM117.4 142.1L144.3 233.6L90.5 233.6ZM117.4 181.4L150.5 272.9L84.2 272.9ZM117.4 220.6L156.8 312.1L77.9 312.1ZM117.4 259.8L163.1 351.3L71.6 351.3ZM112.8 338.2h9.1V360h-9.1ZM146.7 153.7L172.2 240.3L121.3 240.3ZM146.7 190.8L178.1 277.5L115.3 277.5ZM146.7 227.9L184.1 314.6L109.3 314.6ZM146.7 265.1L190.1 351.7L103.4 351.7ZM142.4 339.4h8.7V360h-8.7ZM185.8 170.4L209.2 250.0L162.4 250.0ZM185.8 204.5L214.7 284.2L156.9 284.2ZM185.8 238.6L220.1 318.3L151.5 318.3ZM185.8 272.8L225.6 352.4L146.0 352.4ZM181.8 341.0h8.0V360h-8.0ZM189.9 213.9L207.9 275.3L171.9 275.3ZM189.9 240.2L212.2 301.6L167.7 301.6ZM189.9 266.5L216.4 327.9L163.5 327.9ZM189.9 292.8L220.6 354.2L159.2 354.2ZM186.9 345.4h6.1V360h-6.1ZM206.7 203.3L226.0 269.1L187.4 269.1ZM206.7 231.5L230.6 297.3L182.8 297.3ZM206.7 259.7L235.1 325.5L178.3 325.5ZM206.7 287.9L239.6 353.7L173.8 353.7ZM203.4 344.3h6.6V360h-6.6ZM277.3 223.3L294.2 280.7L260.5 280.7ZM277.3 247.9L298.1 305.3L256.5 305.3ZM277.3 272.5L302.1 329.9L252.6 329.9ZM277.3 297.1L306.0 354.5L248.6 354.5ZM274.4 346.3h5.7V360h-5.7ZM343.4 162.8L367.8 245.6L319.1 245.6ZM343.4 198.3L373.5 281.1L313.4 281.1ZM343.4 233.8L379.1 316.6L307.7 316.6ZM343.4 269.3L384.8 352.1L302.0 352.1ZM339.3 340.3h8.3V360h-8.3ZM362.4 186.7L383.8 259.5L341.1 259.5ZM362.4 217.9L388.8 290.7L336.1 290.7ZM362.4 249.1L393.8 321.9L331.0 321.9ZM362.4 280.3L398.8 353.1L326.0 353.1ZM358.8 342.7h7.3V360h-7.3ZM476.9 162.1L501.3 245.2L452.5 245.2ZM476.9 197.7L507.0 280.8L446.8 280.8ZM476.9 233.3L512.7 316.5L441.0 316.5ZM476.9 269.0L518.4 352.1L435.3 352.1ZM472.7 340.2h8.3V360h-8.3ZM480.8 207.0L499.7 271.3L461.9 271.3ZM480.8 234.6L504.1 298.8L457.5 298.8ZM480.8 262.1L508.5 326.3L453.1 326.3ZM480.8 289.6L512.9 353.9L448.7 353.9ZM477.6 344.7h6.4V360h-6.4ZM488.0 217.7L505.6 277.5L470.5 277.5ZM488.0 243.3L509.7 303.1L466.4 303.1ZM488.0 268.9L513.8 328.7L462.3 328.7ZM488.0 294.5L517.9 354.3L458.1 354.3ZM485.0 345.8h6.0V360h-6.0ZM512.7 158.8L537.5 243.3L487.9 243.3ZM512.7 195.1L543.3 279.5L482.1 279.5ZM512.7 231.3L549.1 315.7L476.3 315.7ZM512.7 267.5L554.9 352.0L470.4 352.0ZM508.5 339.9h8.4V360h-8.4ZM513.5 141.5L540.5 233.3L486.6 233.3ZM513.5 180.8L546.8 272.6L480.3 272.6ZM513.5 220.2L553.1 311.9L474.0 311.9ZM513.5 259.5L559.4 351.3L467.6 351.3ZM508.9 338.2h9.2V360h-9.2ZM556.4 154.7L581.7 240.9L531.1 240.9ZM556.4 191.7L587.7 277.9L525.2 277.9ZM556.4 228.6L593.6 314.8L519.2 314.8ZM556.4 265.6L599.5 351.8L513.3 351.8ZM552.1 339.5h8.6V360h-8.6ZM566.4 159.4L591.2 243.6L541.7 243.6ZM566.4 195.5L597.0 279.8L535.9 279.8ZM566.4 231.6L602.8 315.9L530.1 315.9ZM566.4 267.7L608.6 352.0L524.3 352.0ZM562.2 339.9h8.4V360h-8.4ZM668.3 158.2L693.2 242.9L643.4 242.9ZM668.3 194.5L699.0 279.3L637.6 279.3ZM668.3 230.8L704.9 315.6L631.7 315.6ZM668.3 267.2L710.7 351.9L625.9 351.9ZM664.1 339.8h8.5V360h-8.5ZM695.4 166.0L719.4 247.5L671.5 247.5ZM695.4 200.9L725.0 282.4L665.9 282.4ZM695.4 235.8L730.6 317.3L660.3 317.3ZM695.4 270.8L736.2 352.2L654.7 352.2ZM691.4 340.6h8.1V360h-8.1ZM743.5 217.3L761.1 277.2L725.9 277.2ZM743.5 243.0L765.3 302.9L721.8 302.9ZM743.5 268.7L769.4 328.6L717.7 328.6ZM743.5 294.4L773.5 354.3L713.6 354.3ZM740.6 345.7h6.0V360h-6.0ZM893.4 188.2L914.6 260.4L872.2 260.4ZM893.4 219.2L919.5 291.3L867.2 291.3ZM893.4 250.1L924.5 322.2L862.3 322.2ZM893.4 281.0L929.5 353.1L857.3 353.1ZM889.8 342.8h7.2V360h-7.2ZM898.7 204.4L917.9 269.8L879.5 269.8ZM898.7 232.4L922.4 297.8L875.1 297.8ZM898.7 260.4L926.9 325.8L870.6 325.8ZM898.7 288.4L931.4 353.8L866.1 353.8ZM895.5 344.4h6.5V360h-6.5ZM924.1 237.1L939.3 288.7L909.0 288.7ZM924.1 259.2L942.8 310.8L905.4 310.8ZM924.1 281.3L946.4 333.0L901.9 333.0ZM924.1 303.5L949.9 355.1L898.3 355.1ZM921.5 347.7h5.2V360h-5.2ZM987.8 237.2L1003.0 288.8L972.7 288.8ZM987.8 259.3L1006.5 310.9L969.1 310.9ZM987.8 281.4L1010.1 333.0L965.6 333.0ZM987.8 303.5L1013.6 355.1L962.0 355.1ZM985.2 347.7h5.2V360h-5.2ZM1009.6 212.1L1027.8 274.2L991.3 274.2ZM1009.6 238.7L1032.1 300.8L987.0 300.8ZM1009.6 265.3L1036.3 327.5L982.8 327.5ZM1009.6 291.9L1040.6 354.1L978.5 354.1ZM1006.4 345.2h6.2V360h-6.2ZM1145.6 214.1L1163.6 275.4L1127.6 275.4ZM1145.6 240.3L1167.8 301.6L1123.3 301.6ZM1145.6 266.6L1172.0 327.9L1119.1 327.9ZM1145.6 292.9L1176.2 354.2L1114.9 354.2ZM1142.5 345.4h6.1V360h-6.1ZM1172.8 170.7L1196.1 250.2L1149.4 250.2ZM1172.8 204.8L1201.6 284.3L1144.0 284.3ZM1172.8 238.9L1207.0 318.4L1138.5 318.4ZM1172.8 272.9L1212.5 352.4L1133.0 352.4ZM1168.8 341.1h7.9V360h-7.9ZM1250.4 144.3L1277.0 234.9L1223.8 234.9ZM1250.4 183.2L1283.2 273.7L1217.6 273.7ZM1250.4 222.0L1289.4 312.6L1211.3 312.6ZM1250.4 260.8L1295.7 351.4L1205.1 351.4ZM1245.9 338.4h9.1V360h-9.1ZM1289.0 195.3L1309.3 264.5L1268.7 264.5ZM1289.0 224.9L1314.1 294.1L1263.9 294.1ZM1289.0 254.6L1318.8 323.8L1259.1 323.8ZM1289.0 284.2L1323.6 353.4L1254.4 353.4ZM1285.5 343.5h6.9V360h-6.9ZM1289.3 146.3L1315.6 236.1L1262.9 236.1ZM1289.3 184.8L1321.8 274.5L1256.7 274.5ZM1289.3 223.2L1328.0 313.0L1250.6 313.0ZM1289.3 261.7L1334.1 351.5L1244.4 351.5ZM1284.8 338.6h9.0V360h-9.0ZM1327.3 141.2L1354.3 233.1L1300.3 233.1ZM1327.3 180.6L1360.6 272.5L1294.0 272.5ZM1327.3 220.0L1366.9 311.9L1287.7 311.9ZM1327.3 259.4L1373.2 351.2L1281.3 351.2ZM1322.7 338.1h9.2V360h-9.2ZM1408.7 144.5L1435.3 235.0L1382.1 235.0ZM1408.7 183.3L1441.5 273.8L1375.9 273.8ZM1408.7 222.1L1447.7 312.6L1369.7 312.6ZM1408.7 260.9L1454.0 351.4L1363.5 351.4ZM1404.2 338.4h9.1V360h-9.1ZM1469.5 203.5L1488.8 269.3L1450.2 269.3ZM1469.5 231.7L1493.3 297.4L1445.7 297.4ZM1469.5 259.9L1497.9 325.6L1441.2 325.6ZM1469.5 288.0L1502.4 353.7L1436.7 353.7ZM1466.2 344.4h6.6V360h-6.6ZM0 358H1440V400H0Z"/><path fill="#11211f" opacity="1" d="M88.9 135.8L121.5 246.8L56.3 246.8ZM88.9 183.3L129.1 294.3L48.6 294.3ZM88.9 230.9L136.7 341.9L41.0 341.9ZM88.9 278.5L144.4 389.4L33.4 389.4ZM83.3 373.6h11.1V400h-11.1ZM231.4 207.9L255.1 288.6L207.7 288.6ZM231.4 242.5L260.6 323.2L202.1 323.2ZM231.4 277.1L266.1 357.7L196.6 357.7ZM231.4 311.6L271.7 392.3L191.0 392.3ZM227.3 380.8h8.1V400h-8.1ZM259.0 213.5L282.0 291.8L236.0 291.8ZM259.0 247.1L287.4 325.4L230.6 325.4ZM259.0 280.6L292.8 359.0L225.2 359.0ZM259.0 314.2L298.2 392.5L219.8 392.5ZM255.1 381.3h7.8V400h-7.8ZM270.6 210.4L294.0 290.0L247.2 290.0ZM270.6 244.5L299.5 324.1L241.8 324.1ZM270.6 278.6L305.0 358.3L236.3 358.3ZM270.6 312.8L310.5 392.4L230.8 392.4ZM266.7 381.0h8.0V400h-8.0ZM295.1 112.4L330.6 233.2L259.6 233.2ZM295.1 164.1L338.9 284.9L251.3 284.9ZM295.1 215.9L347.2 336.7L243.0 336.7ZM295.1 267.7L355.5 388.5L234.7 388.5ZM289.1 371.2h12.1V400h-12.1ZM304.8 125.2L338.7 240.6L270.9 240.6ZM304.8 174.6L346.7 290.1L263.0 290.1ZM304.8 224.1L354.6 339.5L255.0 339.5ZM304.8 273.6L362.5 389.0L247.1 389.0ZM299.0 372.5h11.5V400h-11.5ZM465.4 211.0L488.7 290.4L442.1 290.4ZM465.4 245.0L494.2 324.4L436.7 324.4ZM465.4 279.0L499.7 358.4L431.2 358.4ZM465.4 313.1L505.1 392.4L425.7 392.4ZM461.5 381.1h7.9V400h-7.9ZM561.7 122.6L595.9 239.1L527.4 239.1ZM561.7 172.5L603.9 289.0L519.4 289.0ZM561.7 222.4L611.9 339.0L511.4 339.0ZM561.7 272.4L619.9 388.9L503.4 388.9ZM555.8 372.3h11.7V400h-11.7ZM570.1 102.6L606.8 227.5L533.4 227.5ZM570.1 156.1L615.4 281.0L524.8 281.0ZM570.1 209.6L624.0 334.6L516.2 334.6ZM570.1 263.2L632.6 388.1L507.6 388.1ZM563.9 370.3h12.5V400h-12.5ZM686.6 144.6L718.1 251.8L655.1 251.8ZM686.6 190.5L725.5 297.8L647.7 297.8ZM686.6 236.5L732.9 343.8L640.3 343.8ZM686.6 282.5L740.3 389.8L633.0 389.8ZM681.2 374.5h10.7V400h-10.7ZM688.8 184.4L715.4 275.0L662.2 275.0ZM688.8 223.2L721.6 313.8L656.0 313.8ZM688.8 262.0L727.8 352.6L649.8 352.6ZM688.8 300.8L734.1 391.4L643.5 391.4ZM684.3 378.4h9.1V400h-9.1ZM908.6 158.7L938.4 260.0L878.8 260.0ZM908.6 202.1L945.3 303.5L871.8 303.5ZM908.6 245.6L952.3 346.9L864.9 346.9ZM908.6 289.0L959.3 390.3L857.9 390.3ZM903.5 375.9h10.1V400h-10.1ZM952.5 213.0L975.6 291.5L929.5 291.5ZM952.5 246.6L981.0 325.2L924.1 325.2ZM952.5 280.3L986.4 358.9L918.7 358.9ZM952.5 314.0L991.8 392.5L913.3 392.5ZM948.6 381.3h7.9V400h-7.9ZM964.1 228.1L985.3 300.3L942.9 300.3ZM964.1 259.1L990.3 331.3L937.9 331.3ZM964.1 290.0L995.2 362.2L933.0 362.2ZM964.1 320.9L1000.2 393.1L928.0 393.1ZM960.5 382.8h7.2V400h-7.2ZM1100.2 103.8L1136.8 228.2L1063.7 228.2ZM1100.2 157.1L1145.3 281.5L1055.1 281.5ZM1100.2 210.4L1153.9 334.8L1046.6 334.8ZM1100.2 263.7L1162.4 388.2L1038.0 388.2ZM1094.0 370.4h12.4V400h-12.4ZM1149.1 145.5L1180.5 252.4L1117.7 252.4ZM1149.1 191.3L1187.8 298.2L1110.4 298.2ZM1149.1 237.1L1195.2 344.0L1103.0 344.0ZM1149.1 282.9L1202.5 389.8L1095.7 389.8ZM1143.8 374.6h10.7V400h-10.7ZM1159.5 161.5L1188.9 261.7L1130.1 261.7ZM1159.5 204.5L1195.8 304.6L1123.2 304.6ZM1159.5 247.4L1202.7 347.5L1116.3 347.5ZM1159.5 290.3L1209.6 390.5L1109.4 390.5ZM1154.5 376.2h10.0V400h-10.0ZM1175.5 108.6L1211.4 231.0L1139.5 231.0ZM1175.5 161.1L1219.8 283.5L1131.1 283.5ZM1175.5 213.5L1228.2 335.9L1122.7 335.9ZM1175.5 266.0L1236.6 388.3L1114.3 388.3ZM1169.3 370.9h12.2V400h-12.2ZM1177.3 173.6L1205.2 268.7L1149.3 268.7ZM1177.3 214.4L1211.7 309.4L1142.8 309.4ZM1177.3 255.1L1218.3 350.2L1136.2 350.2ZM1177.3 295.9L1224.8 390.9L1129.7 390.9ZM1172.5 377.4h9.5V400h-9.5ZM1237.5 116.7L1272.4 235.7L1202.5 235.7ZM1237.5 167.7L1280.6 286.7L1194.3 286.7ZM1237.5 218.7L1288.8 337.7L1186.1 337.7ZM1237.5 269.7L1297.0 388.7L1178.0 388.7ZM1231.5 371.7h11.9V400h-11.9ZM1328.5 122.6L1362.7 239.1L1294.2 239.1ZM1328.5 172.5L1370.7 289.0L1286.2 289.0ZM1328.5 222.5L1378.7 339.0L1278.2 339.0ZM1328.5 272.4L1386.7 388.9L1270.2 388.9ZM1322.6 372.3h11.7V400h-11.7ZM1342.9 202.6L1367.2 285.5L1318.5 285.5ZM1342.9 238.1L1372.9 321.0L1312.8 321.0ZM1342.9 273.6L1378.6 356.6L1307.1 356.6ZM1342.9 309.2L1384.3 392.1L1301.4 392.1ZM1338.7 380.3h8.3V400h-8.3ZM1399.1 197.3L1424.1 282.4L1374.1 282.4ZM1399.1 233.8L1430.0 318.9L1368.3 318.9ZM1399.1 270.2L1435.9 355.4L1362.4 355.4ZM1399.1 306.7L1441.7 391.9L1356.6 391.9ZM1394.9 379.7h8.5V400h-8.5ZM1436.9 191.9L1462.6 279.3L1411.2 279.3ZM1436.9 229.4L1468.6 316.8L1405.2 316.8ZM1436.9 266.8L1474.6 354.2L1399.2 354.2ZM1436.9 304.3L1480.6 391.7L1393.2 391.7ZM1432.5 379.2h8.7V400h-8.7ZM0 398H1440V400H0Z"/></svg>
+  <div class="flies" aria-hidden="true"><i style="left:8%;top:62%;animation-delay:0s;animation-duration:9s"></i><i style="left:17%;top:74%;animation-delay:2.1s;animation-duration:11s"></i><i style="left:29%;top:58%;animation-delay:4s;animation-duration:10s"></i><i style="left:38%;top:80%;animation-delay:1.2s;animation-duration:12s"></i><i style="left:47%;top:66%;animation-delay:3.3s;animation-duration:9s"></i><i style="left:56%;top:76%;animation-delay:5s;animation-duration:11s"></i><i style="left:63%;top:60%;animation-delay:0.6s;animation-duration:10s"></i><i style="left:71%;top:82%;animation-delay:2.7s;animation-duration:12s"></i><i style="left:79%;top:64%;animation-delay:4.4s;animation-duration:9s"></i><i style="left:86%;top:74%;animation-delay:1.8s;animation-duration:11s"></i><i style="left:93%;top:58%;animation-delay:3.6s;animation-duration:10s"></i><i style="left:24%;top:86%;animation-delay:5.5s;animation-duration:12s"></i></div>
+  <div class="wrap zine">
+    <div class="reveal">
+      <p class="sec-label">행궁미디어문학이 만든 웹진</p>
+      <h2 class="zine-title">클숲 · Cloud Forest</h2>
+      <p class="zine-sub"><b>클</b>라우드와 <b>클</b>래식이 만나, 함께 <b>클</b> 숲</p>
+      <p style="margin-top:36px"><a href="webzine/index.html" class="btn">클숲 들어가기</a></p>
+    </div>
+    <ul class="zine-words reveal">
+      <li><b>클</b><span>클라우드 — AI와 디지털, 새로운 도구</span></li>
+      <li><b>클</b><span>클래식 — 고전, 전통, 오래된 지혜</span></li>
+      <li><b>클</b><span>클 — 함께 성장해 가는 우리</span></li>
+      <li><b>숲</b><span>숲 — 그 모두가 어우러지는 곳</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-label">PROGRAMS</p>
+      <h2>보고, 함께하고, 배우는 이야기</h2>
+      <p class="lead">영상과 목소리로 전하고, 행사로 만나고, 교육으로 함께 성장합니다.</p>
+    </div>
+
+    <div class="group" id="media">
+      <div class="g-head reveal"><span class="g-en">VIDEO</span><h3>영상</h3><p>이야기를 화면에 담아 전합니다.</p></div>
+      <div class="g-cards">
+        <article class="card reveal" id="hwaseong">
+          <span class="tag">AI · HWASEONG</span>
+          <h4>AI와 함께하는 수원화성</h4>
+          <p>성곽길 위에서 떠오른 물음을 AI와 함께 따라가며 수원화성의 오래된 이야기를 새롭게 읽어 냅니다.</p>
+          <a class="more" href="#">보러 가기 →</a>
+        </article>
+        <article class="card reveal" id="booktrailer">
+          <span class="tag">BOOK TRAILER</span>
+          <h4>북트레일러</h4>
+          <p>책의 정서와 이야기를 짧은 영상에 담아, 읽기 전의 설렘을 먼저 건넵니다.</p>
+          <a class="more" href="#">영상 보기 →</a>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="group" id="podcast-group">
+      <div class="g-head reveal"><span class="g-en">PODCAST</span><h3>팟캐스트</h3><p>목소리로 이야기를 건넵니다.</p></div>
+      <div class="g-cards">
+        <article class="card reveal" id="podcast">
+          <span class="tag">PODCAST</span>
+          <h4>별빛낭독달빛톡톡</h4>
+          <p>지역 작가를 모시고 문학과 삶에 대해 이야기를 나누는 팟캐스트입니다.</p>
+          <p class="pod-meta" id="podMeta"></p>
+          <a class="more" href="podcast/index.html">들으러 가기 →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="events">
+      <div class="g-head reveal"><span class="g-en">EVENTS</span><h3>행사</h3><p>책과 목소리를 사이에 두고 마주 앉습니다.</p></div>
+      <div class="g-cards">
+        <article class="card reveal" id="booktalk">
+          <span class="tag">BOOK TALK · BOOK CONCERT</span>
+          <h4>북토크/북콘서트</h4>
+          <p>책을 사이에 두고 작가와 독자, 독자와 독자가 마주 앉아 이야기를 나누는 시간입니다.</p>
+          <a class="more" href="#">행사 안내 →</a>
+        </article>
+        <article class="card reveal" id="recitation">
+          <span class="tag">RECITATION · READING</span>
+          <h4>낭송과 낭독</h4>
+          <p>시를 마음에 품어 읊는 낭송, 책과 글을 소리 내어 건네는 낭독. 목소리로 이야기를 다시 살려 냅니다.</p>
+          <a class="more" href="#">행사 안내 →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="learn">
+      <div class="g-head reveal"><span class="g-en">EDUCATION</span><h3>교육</h3><p>배우는 일도 이야기처럼, 천천히 깊게.</p></div>
+      <div class="g-cards">
+        <article class="card reveal" id="education">
+          <span class="tag">AI · MEDIA</span>
+          <h4>AI 미디어 창작교육</h4>
+          <p>AI로 글, 이미지, 영상을 직접 만들어 보는 창작 교육과 미디어 리터러시 강의입니다.</p>
+          <a class="more" href="#">교육 안내 · 신청 →</a>
+        </article>
+        <article class="card reveal" id="humanities">
+          <span class="tag">HUMANITIES</span>
+          <h4>인문학 교육</h4>
+          <ul class="card-list"><li>고전과 역사, 철학, 예술 함께 읽기</li><li>일상 글쓰기</li><li>책 읽고 서평 쓰기</li><li>인문학 스터디 소모임</li></ul>
+          <a class="more" href="#">교육 안내 · 신청 →</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-label">NEWS</p>
+      <h2>소식</h2>
+    </div>
+    <ul class="news reveal" id="newsList">
+      <li><a class="cat" href="news/index.html#cat-notice">공지</a><a class="ttl" href="news/index.html#homepage-open">행궁미디어문학 홈페이지가 문을 열었습니다</a><span class="date">2026. 12.</span></li>
+    </ul>
+    <p class="news-more reveal"><a href="news/index.html">소식 전체 보기 →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="name">행궁미디어문학</p>
+        <p class="tl">오래된 이야기와 새로운 기술이 함께 자라는 곳</p>
+      </div>
+      <div>
+        <h5>CONTACT</h5>
+        <ul>
+          <li><a href="mailto:mediamunhak@naver.com">mediamunhak@naver.com</a></li>
+          <li>경기도 수원</li>
+        </ul>
+      </div>
+      <div>
+        <h5>CHANNEL</h5>
+        <ul>
+          <li><a href="#" target="_blank" rel="noopener">유튜브</a></li>
+          <li><a href="podcast/index.html">팟캐스트 별빛낭독달빛톡톡</a></li>
+          <li><a href="#" target="_blank" rel="noopener">인스타그램</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 행궁미디어문학 · Haenggung Media Literature</p>
+  </div>
+</footer>
+
+<script>
+  const h=document.getElementById('top');
+  addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>40));
+  const ul=document.querySelector('nav ul');
+  document.querySelector('.menu-btn').onclick=()=>ul.classList.toggle('open');
+  ul.querySelectorAll('a').forEach(a=>a.onclick=()=>ul.classList.remove('open'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+/* 첫 화면 모션: 흩어진 별빛이 모여 성곽과 방화수류정 별자리가 됩니다 */
+(function(){
+  const hero=document.querySelector('.hero'), cv=document.getElementById('sky'), ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) hero.classList.add('static');
+
+  // 제목 한 글자씩
+  const h1=document.getElementById('title');
+  const txt=h1.textContent; h1.textContent='';
+  [...txt].forEach((c,i)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c;sp.style.animationDelay=(3.3+i*.12)+'s';h1.appendChild(sp);});
+  setTimeout(()=>h1.classList.add('lit'), reduce?0:4600);
+
+  // 별자리 도안 (가로2:세로1 상자 기준 좌표)
+  function wall(x0,x1,top,m,step){const a=[];for(let x=x0;x<x1-1e-6;x+=step){const e=Math.min(x+step,x1);a.push([x,top],[x+step*.5>e?e:x+step*.5,top]);if(x+step*.5<e){a.push([x+step*.5,top-m],[e,top-m],[e,top]);}}return a;}
+  function arch(cx,rx,ry,base){const a=[[cx-rx,base+.03]];for(let i=0;i<=10;i++){const th=Math.PI-i*Math.PI/10;a.push([cx+rx*Math.cos(th),base-ry*Math.sin(th)]);}a.push([cx+rx,base+.03]);return a;}
+  const design=[
+    wall(0,.50,.86,.04,.06),
+    [[.50,.86],[.53,.76],[.91,.76],[.94,.86]],
+    wall(.94,1,.86,.04,.06),
+    arch(.24,.035,.07,.95),
+    [[.53,.70],[.91,.70]],
+    [[.60,.76],[.60,.54]],[[.72,.76],[.72,.555]],[[.84,.76],[.84,.54]],
+    [[.49,.44],[.55,.53],[.72,.555],[.89,.53],[.95,.44]],
+    [[.57,.51],[.63,.32],[.81,.32],[.87,.51]],
+    [[.605,.27],[.63,.32]],[[.81,.32],[.835,.27]]
+  ];
+
+  let W,H,bg=[],pts=[],segs=[],chains=[],pulses=[],clouds=[],nextPulse=5.6,visible=true,t0=performance.now(),mx=0,my=0,tx=0,ty=0,shoot=null,nextShoot=7;
+  const R=Math.random;
+  function build(){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const bw=Math.min(W,H*1.5), bh=bw/2, bx=(W-bw)/2, by=H*.985-bh;
+    const sp=Math.max(13,bw/75);
+    const old=pts; pts=[];segs=[];chains=[];pulses=[];
+    design.forEach(path=>{
+      const px=path.map(([x,y])=>[bx+x*bw,by+y*bh]);
+      let prev=null; const chain=[]; chains.push(chain);
+      for(let i=0;i<px.length-1;i++){
+        const [ax,ay]=px[i],[bx2,by2]=px[i+1],L=Math.hypot(bx2-ax,by2-ay),n=Math.max(1,Math.round(L/sp));
+        for(let k=(i===0?0:1);k<=n;k++){
+          const p={x:ax+(bx2-ax)*k/n,y:ay+(by2-ay)*k/n};
+          const o=old[pts.length];
+          p.sx=o?o.sx:R()*W; p.sy=o?o.sy:R()*H*.8; p.d=.8+R()*1.1; p.f=1+R()*2; p.ph=R()*6;
+          pts.push(p); chain.push(p);
+          if(prev) segs.push([prev,p]);
+          prev=p;
+        }
+      }
+    });
+    segs.forEach(sg=>{const m=(sg[0].x+sg[1].x)/2;sg.st=2.7+(m/W)*1.5;});
+    if(clouds.length===0){for(let i=0;i<4;i++){const c={x:R()*1.4-.2,y:.06+R()*.32,s:.7+R()*.7,v:.004+R()*.004,p:[]};for(let j=0;j<6;j++)c.p.push({dx:(j-2.5)*.045+R()*.02,dy:(R()-.5)*.03,r:.05+R()*.05});clouds.push(c);}}
+    if(bg.length===0){const n=Math.round(W*H/5200);for(let i=0;i<n;i++)bg.push({x:R(),y:R()*.85,r:R()*1.2+.3,d:R()*1.2,f:.6+R()*2,ph:R()*6,z:.5+R()*1.5});}
+  }
+  const cl=v=>v<0?0:v>1?1:v, ease=v=>1-Math.pow(1-v,3);
+  function frame(now){
+    if(!visible){requestAnimationFrame(frame);return;}
+    let t=(now-t0)/1000; if(reduce)t=99;
+    tx+=(mx-tx)*.04; ty+=(my-ty)*.04;
+    ctx.clearRect(0,0,W,H);
+    // 배경 별
+    for(const s of bg){
+      const a=cl(t*1.1-s.d)*(.45+.55*(.5+.5*Math.sin(t*s.f+s.ph)));
+      ctx.globalAlpha=a*.85;ctx.fillStyle='#fff';
+      const sx=((s.x-(t>2?(t-2)*.0025*s.z:0))%1+1)%1;
+      ctx.beginPath();ctx.arc(sx*W+tx*6*s.z,s.y*H+ty*4*s.z,s.r,0,7);ctx.fill();
+    }
+    // 흘러가는 구름 (달 앞을 지나감)
+    const ca=reduce?.8:cl((t-3)/3);
+    for(const c of clouds){
+      const cx=((c.x-(reduce?0:t*c.v))%1.6+1.6)%1.6-.3;
+      for(const q of c.p){
+        const x=(cx+q.dx*c.s)*W, y=(c.y+q.dy)*H, r=q.r*c.s*Math.max(W,H)*.9;
+        const g=ctx.createRadialGradient(x,y,0,x,y,r);
+        g.addColorStop(0,'rgba(196,202,230,.085)');g.addColorStop(1,'rgba(196,202,230,0)');
+        ctx.globalAlpha=ca;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+      }
+    }
+    const ox=tx*-10, oy=ty*-6;
+    // 별자리 선
+    ctx.save();ctx.translate(ox,oy);
+    ctx.lineCap='round';ctx.shadowColor='rgba(233,217,168,.9)';ctx.shadowBlur=10;
+    for(const sg of segs){
+      const p=cl((t-sg.st)/.4); if(!p)continue;
+      const [a,b]=sg, g=t>5.5?.72+.28*Math.sin(t*1.1+a.x*.012):1;
+      ctx.globalAlpha=.6*g;ctx.strokeStyle='#e9d9a8';ctx.lineWidth=1.3;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x+(b.x-a.x)*p,a.y+(b.y-a.y)*p);ctx.stroke();
+    }
+    // 별자리 별
+    ctx.shadowBlur=14;
+    for(const p of pts){
+      const k=ease(cl((t-p.d)/1.7)); if(t<p.d-.4)continue;
+      const x=p.sx+(p.x-p.sx)*k, y=p.sy+(p.y-p.sy)*k;
+      const tw=.7+.3*Math.sin(t*p.f+p.ph);
+      ctx.globalAlpha=cl((t-p.d+.4)*1.5)*tw;ctx.fillStyle='#fff7dc';
+      ctx.beginPath();ctx.arc(x,y,1.4+k*.6*tw,0,7);ctx.fill();
+    }
+    // 별자리 선을 따라 흐르는 빛
+    if(!reduce&&t>nextPulse){const ch=chains[Math.floor(R()*chains.length)];if(ch.length>2)pulses.push({c:ch,i:0,v:4+R()*5});nextPulse=t+.35+R()*.6;}
+    ctx.shadowColor='rgba(255,240,190,1)';ctx.shadowBlur=18;
+    pulses=pulses.filter(pl=>{
+      pl.i+=pl.v/60; const n=pl.c.length-1; if(pl.i>=n)return false;
+      for(let k=0;k<6;k++){const f=pl.i-k*.35; if(f<0)break;
+        const a=pl.c[Math.floor(f)],b=pl.c[Math.min(n,Math.floor(f)+1)],u=f-Math.floor(f);
+        ctx.globalAlpha=(1-k/6)*.95;ctx.fillStyle='#fffbe8';
+        ctx.beginPath();ctx.arc(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u,2.6-k*.35,0,7);ctx.fill();}
+      return true;});
+    ctx.restore();
+    // 별똥별
+    if(!reduce&&t>nextShoot&&!shoot){shoot={x:W*(.3+R()*.5),y:H*(.05+R()*.2),l:0};nextShoot=t+7+R()*6;}
+    if(shoot){shoot.l+=.02;const L=shoot.l,x=shoot.x-L*260,y=shoot.y+L*120;
+      const gr=ctx.createLinearGradient(x,y,x+90,y-42);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.globalAlpha=1-L;ctx.strokeStyle=gr;ctx.lineWidth=1.4;ctx.shadowBlur=0;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+90,y-42);ctx.stroke();
+      if(L>=1)shoot=null;}
+    ctx.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  build();
+  addEventListener('resize',()=>{build();if(reduce)frame(performance.now());});
+  hero.addEventListener('mousemove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1;});
+  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(hero);
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="podcast/episodes.js"></script>
+<script>
+{
+  const eps = (window.PODCAST || []).slice().sort((a, b) => b.ep - a.ep);
+  const box = document.getElementById('podMeta');
+  if (box && eps.length) {
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const top = eps[0], name = (top.title || '').split('|')[0].trim();
+    box.innerHTML = '<span class="pod-count">최신 제' + esc(top.ep) + '회</span>' +
+      (name ? '<span class="pod-new"><b>' + esc(name) + '</b></span>' : '');
+  }
+}
+</script>
+<script src="news/posts.js"></script>
+<script>
+{
+  const posts = (window.NEWS || []).slice(0, 3);
+  const ul = document.getElementById('newsList');
+  if (ul && posts.length) {
+    const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const CAT = {'공지':'notice','클숲':'klsoop','팟캐스트':'podcast','교육':'edu','행사':'event'};
+    ul.innerHTML = posts.map(p => '<li><a class="cat" href="news/index.html#cat-' + (CAT[p.cat] || 'etc') + '">' + esc(p.cat) + '</a>' +
+      '<a class="ttl" href="news/index.html#' + String(p.id || '').replace(/[^A-Za-z0-9-]/g, '') + '">' + esc(p.title) + '</a>' +
+      '<span class="date">' + esc(p.date || '') + '</span></li>').join('');
+  }
+}
+</script>
+</body>
+</html>

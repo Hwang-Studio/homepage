@@ -1,0 +1,11 @@
+{
+  "items": [
+    {"name": "목차", "cat": "toc", "href": "/webzine/"},
+    {"name": "시", "cat": "poem", "href": "/webzine/?cat=poem"},
+    {"name": "에세이(산문)", "cat": "essay", "href": "/webzine/?cat=essay"},
+    {"name": "여행", "cat": "travel", "href": "/webzine/?cat=travel"},
+    {"name": "지역/마을", "cat": "people", "href": "/webzine/?cat=people"},
+    {"name": "서평/비평", "cat": "books", "href": "/webzine/?cat=books"},
+    {"name": "지난 호", "cat": "archive", "href": "/webzine/archive/"}
+  ]
+}

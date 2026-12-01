@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="forest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클숲 · Cloud Forest | 행궁미디어문학이 만든 웹진</title>
+<meta name="description" content="클라우드와 클래식이 만나, 함께 클 숲 — 행궁미디어문학이 만든 웹진 클숲">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="webzine.css">
+<style>
+  .issue .kicker-line{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--accent);margin:0 0 6px}
+  .issue .count{font-family:var(--sans);font-size:14px;color:var(--muted)}
+  .arch-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+  .arch-all{font-family:var(--sans);font-size:14px;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+  .arch-lead{font-family:var(--sans);font-size:15px;color:var(--muted);margin:6px 0 26px}
+  .arch-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px}
+  .arch-list a{text-decoration:none;color:inherit}
+  .arch-list img{width:100%;aspect-ratio:3/4.2;object-fit:cover;display:block;box-shadow:0 12px 28px rgba(0,0,0,.18);transition:transform .3s}
+  .arch-list a:hover img{transform:translateY(-6px)}
+  .arch-list .no{display:block;margin-top:12px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--accent)}
+  .arch-list .t{display:block;font-family:var(--serif);font-size:17px;font-weight:700}
+  .writer{display:block;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--sub);margin-top:14px}
+  .feature .writer{margin-top:18px}
+  .feature .series,.card .series{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--sub);margin:0}
+  .ph.cover{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;
+    background:linear-gradient(160deg,#1f3a35,#2f5a4c 60%,#4a7563);color:#f3efe2;font-family:var(--serif);letter-spacing:.04em}
+  .ph.cover b{font-size:clamp(28px,4vw,44px);font-weight:700;color:#FFD23F}
+  .ph.cover span{font-family:var(--sans);font-size:12px;letter-spacing:.3em;opacity:.8}
+  .empty{font-family:var(--sans);color:var(--muted);padding:24px 0 8px}
+  .home-link{font-family:var(--sans);font-size:13px;color:rgba(255,255,255,.85)!important;text-decoration:none}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card[hidden]{display:none}
+  .feature img,.card img{min-width:0;width:100%;object-fit:cover}
+  .feature img{flex:3 1 520px}
+  .home-link:hover{color:#fff}
+</style>
+</head>
+<body>
+<div class="page" data-theme="forest">
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline"><span>행궁미디어문학 웹진</span><span><a class="home-link" href="../index.html">← 행궁미디어문학 홈</a></span></div>
+    <div class="brand">
+      <p class="brand-en">Cloud Forest</p>
+      <a class="brand-ko" href="index.html">클숲</a>
+      <p class="brand-by">행궁미디어문학이 만든 웹진</p>
+      <p class="brand-tag"><span>클</span>라우드와 <span>클</span>래식이 만나, 함께 <span>클</span> 숲</p>
+    </div>
+    <nav class="nav" aria-label="웹진 메뉴">
+      <a href="index.html" data-cat="toc">목차</a>
+      <a href="?cat=poem" data-cat="poem">시</a>
+      <a href="?cat=essay" data-cat="essay">에세이(산문)</a>
+      <a href="?cat=travel" data-cat="travel">여행</a>
+      <a href="?cat=people" data-cat="people">지역/마을</a>
+      <a href="?cat=books" data-cat="books">서평/비평</a>
+      <a href="archive/index.html" data-cat="archive">지난 호</a>
+    </nav>
+  </div>
+</header>
+
+<main id="article">
+  <section class="issue" id="issue">
+    <div class="issue-head">
+      <div><p class="kicker-line">이번 호</p><h2 id="issueTitle">2026 가을호</h2></div>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="feature"></div>
+  </section>
+
+  <section class="section" aria-labelledby="allTitle">
+    <h2 id="allTitle">모든 글</h2>
+    <div class="chips" id="chips" role="group" aria-label="메뉴별로 보기"></div>
+    <div class="cards" data-list id="list"></div>
+    <p class="empty" id="empty" hidden>아직 이 메뉴에 실린 글이 없어요. 곧 채워집니다.</p>
+  </section>
+
+  <section class="section archive-sec" aria-labelledby="archTitle">
+    <div class="arch-head"><h2 id="archTitle">지난 호 · 행궁문학산책</h2><a class="arch-all" href="archive/index.html">책장 전체 보기 →</a></div>
+    <p class="arch-lead">클숲 이전에 펴낸 웹진입니다. 표지를 누르면 책장을 넘기듯 읽을 수 있어요.</p>
+    <div class="arch-list" id="archList"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="name">클숲 <span style="font-weight:400;font-size:15px;opacity:.8">Cloud Forest</span></p>
+      <p>행궁미디어문학 웹진 · 수원</p>
+      <p class="foot-links"><a href="../index.html">행궁미디어문학 홈</a><a href="mailto:mediamunhak@naver.com">작품 투고 · 문의</a></p>
+    </div>
+    <p>ⓒ 2026 행궁미디어문학. 글과 사진의 저작권은 필자와 촬영자에게 있습니다.</p>
+  </div>
+</footer>
+
+</div>
+
+<script src="articles.js"></script>
+<script>
+(function(){
+  var data = window.KLSOOP || {articles:[]};
+  var list = data.articles || [];
+  var NAMES = {poem:'시', essay:'에세이(산문)', travel:'여행', people:'지역/마을', books:'서평/비평'};
+  var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var params = new URLSearchParams(location.search);
+  var cat = params.get('cat') || 'all';
+  if (cat !== 'all' && !NAMES[cat]) cat = 'all';
+
+  // 메뉴 표시(웹진 공통 스크립트가 이 값을 보고 메뉴에 밑줄을 그어요)
+  document.querySelector('.page').setAttribute('data-section', cat === 'all' ? 'toc' : cat);
+  document.querySelectorAll('.nav a').forEach(function(a){ if (a.getAttribute('data-cat') === (cat === 'all' ? 'toc' : cat)) a.setAttribute('aria-current','page'); });
+
+  if (data.issue) document.getElementById('issueTitle').textContent = data.issue + '호';
+  document.getElementById('count').textContent = list.length ? '글 ' + list.length + '편' : '';
+
+  function pic(a, big){
+    if (a.thumb) return '<img src="' + esc(a.thumb) + '" alt="" loading="lazy">';
+    return '<div class="ph cover"><span>CLOUD FOREST</span><b>클숲</b></div>';
+  }
+
+  // 이번 호 대표 글: featured: true 표시한 글 (없으면 목록 맨 위)
+  var f = list.filter(function(a){ return a.featured; })[0] || list[0];
+  if (f) {
+    document.getElementById('feature').innerHTML =
+      '<a class="feature" data-cat="' + esc(f.cat) + '" href="' + esc(f.file) + '">' + pic(f, true) +
+      '<div class="text"><p class="kicker">' + esc(NAMES[f.cat] || '') + '</p>' +
+      (f.series ? '<p class="series">' + esc(f.series) + '</p>' : '') +
+      '<h3 class="title">' + esc(f.title) + '</h3>' +
+      (f.desc ? '<p class="desc">' + esc(f.desc) + '</p>' : '') +
+      (f.author ? '<p class="writer">' + esc(f.author) + '</p>' : '') + '</div></a>';
+  } else {
+    document.getElementById('issue').hidden = true;
+    document.querySelector('.section').style.borderTop = '0';
+    document.getElementById('empty').textContent = '첫 기사를 준비하고 있어요. 곧 찾아갈게요.';
+  }
+
+  // 메뉴 칩
+  var cats = ['all'].concat(Object.keys(NAMES));
+  document.getElementById('chips').innerHTML = cats.map(function(k){
+    return '<button type="button" data-cat="' + k + '" aria-pressed="' + (k === cat) + '">' + (k === 'all' ? '전체' : NAMES[k]) + '</button>';
+  }).join('');
+
+  // 글 카드
+  document.getElementById('list').innerHTML = list.map(function(a){
+    return '<a class="card' + (a === f ? ' is-featured' : '') + '" data-cat="' + esc(a.cat) + '" href="' + esc(a.file) + '">' + pic(a) +
+      '<span class="cat">' + esc(NAMES[a.cat] || '') + (a.issue ? ' · ' + esc(a.issue) : '') + '</span>' +
+      (a.series ? '<span class="series">' + esc(a.series) + '</span>' : '') +
+      '<span class="title">' + esc(a.title) + '</span>' +
+      (a.desc ? '<span class="desc">' + esc(a.desc) + '</span>' : '') +
+      (a.author ? '<span class="writer">' + esc(a.author) + '</span>' : '') + '</a>';
+  }).join('');
+
+  function filter(k){
+    var shown = 0;
+    document.querySelectorAll('#list .card').forEach(function(c){ var on = k === 'all' || c.getAttribute('data-cat') === k; if (k === 'all' && c.classList.contains('is-featured')) on = false; c.hidden = !on; if (on) shown++; });
+    document.getElementById('empty').hidden = shown > 0;
+    if (!list.length) document.getElementById('empty').textContent = '첫 기사를 준비하고 있어요. 곧 찾아갈게요.';
+  }
+  filter(cat);
+  document.getElementById('chips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    setTimeout(function(){ filter(b.getAttribute('data-cat')); }, 0);
+  });
+})();
+</script>
+<script src="archive/issues.js"></script>
+<script>
+{
+  const box = document.getElementById('archList');
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if (box) box.innerHTML = (window.ARCHIVE || []).map(it =>
+    '<a href="archive/index.html#' + esc(it.id) + '"><img src="archive/' + esc(it.id) + '/p-01.jpg" alt="행궁문학산책 ' + esc(it.title) + ' 표지" loading="lazy">' +
+    '<span class="no">' + esc(it.no) + '</span><span class="t">' + esc(it.title) + '</span></a>').join('');
+}
+</script>
+<script src="webzine.js"></script>
+</body>
+</html>

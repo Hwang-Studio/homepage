@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지난 호 · 행궁문학산책 | 클숲</title>
+<meta name="description" content="행궁미디어문학 웹진 지난 호, 행궁문학산책을 책장 넘기듯 읽어 보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: 서가에서 잡지를 꺼내 넘겨 보는 조용한 시간
+     IDEA: 숲속 작은 열람실의 책장과 독서대
+     PICTURE: 표지가 나란히 꽂힌 책장, 펼치면 가운데 놓이는 잡지 한 권
+     COLOUR and TYPE: 클숲 숲초록 · 한지 · 연두 포인트 · 고운바탕 + 본고딕
+     LAYOUT: 머리줄 / 책장(표지 목록) 또는 독서대(플립북) / 꼬리말 */
+  :root{
+    --forest:#1f3a35; --forest-2:#16302b; --deep:#0f201d;
+    --hanji:#f6f1e7; --ink:#2b2a28; --soft:rgba(246,241,231,.72);
+    --kl:#eef25a; --moon:#e9d9a8;
+    --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html,body{height:100%}
+  body{font-family:var(--sans);color:var(--hanji);background:radial-gradient(ellipse at 50% 0%,#2c4f48 0%,var(--forest) 40%,var(--deep) 100%) fixed;line-height:1.7;word-break:keep-all;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--kl);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;width:100%}
+
+  header{border-bottom:1px solid rgba(246,241,231,.14)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.15rem}
+  .brand b{color:var(--kl)}
+  .bar nav{display:flex;gap:20px;font-size:.9rem;color:var(--soft)}
+  .bar nav a:hover{color:var(--kl)}
+  main{flex:1}
+
+  /* 책장 */
+  .shelf-head{padding:56px 0 34px}
+  .eyebrow{font-size:.8rem;letter-spacing:.28em;color:var(--kl);margin-bottom:10px}
+  .shelf-head h1{font-family:var(--serif);font-size:clamp(2rem,4.6vw,2.8rem);line-height:1.25}
+  .shelf-head p{margin-top:10px;color:var(--soft);max-width:560px}
+  .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:40px 32px;padding-bottom:30px}
+  .book{display:block}
+  .cover{position:relative;aspect-ratio:3/4.2;border-radius:2px 6px 6px 2px;overflow:hidden;background:#0c1916;
+    box-shadow:-6px 0 0 -2px rgba(0,0,0,.25) inset,0 18px 40px rgba(0,0,0,.45);transition:transform .35s ease, box-shadow .35s ease}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover::after{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}
+  .book:hover .cover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 28px 50px rgba(0,0,0,.55)}
+  .ledge{height:14px;margin:-4px -16px 0;background:linear-gradient(180deg,#3a2a1c,#22180f);border-radius:2px;box-shadow:0 8px 16px rgba(0,0,0,.4)}
+  .meta{margin-top:18px}
+  .meta .no{font-size:.78rem;letter-spacing:.16em;color:var(--kl)}
+  .meta .ttl{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:700;margin-top:2px}
+  .meta .pg{font-size:.85rem;color:var(--soft)}
+  .meta .open{display:inline-block;margin-top:8px;font-size:.88rem;border-bottom:1px solid currentColor;color:var(--moon)}
+  .book:hover .open{color:var(--kl)}
+
+  /* 독서대 */
+  .reader{display:flex;flex-direction:column;align-items:center;padding:22px 0 30px}
+  .rtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;width:100%;margin-bottom:18px}
+  .rtitle{font-family:var(--serif);font-size:1.25rem;font-weight:700}
+  .rtitle small{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;color:var(--kl);margin-right:10px;font-weight:500}
+  .tools{display:flex;flex-wrap:wrap;gap:8px}
+  .tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid rgba(246,241,231,.3);border-radius:999px;background:rgba(0,0,0,.15);font-size:.88rem}
+  .tbtn:hover{border-color:var(--kl);color:var(--kl)}
+  .stage{position:relative;width:100%;display:flex;justify-content:center}
+  #book{margin:0 auto}
+  .page{background:#fff}
+  .page img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,241,231,.35);background:rgba(15,32,29,.75);display:flex;align-items:center;justify-content:center}
+  .nav-btn:hover{border-color:var(--kl)}
+  .nav-btn::before{content:"";width:11px;height:11px;border-top:2px solid var(--hanji);border-right:2px solid var(--hanji)}
+  .prev{left:0}.prev::before{transform:rotate(-135deg);margin-left:5px}
+  .next{right:0}.next::before{transform:rotate(45deg);margin-right:5px}
+  .counter{margin-top:18px;font-size:.92rem;color:var(--soft);font-variant-numeric:tabular-nums}
+  .counter input{width:3.4em;min-height:36px;margin:0 4px;text-align:center;font:inherit;color:var(--ink);background:var(--hanji);border:0;border-radius:4px}
+  .hint{margin-top:6px;font-size:.8rem;color:rgba(246,241,231,.5)}
+  .loading{padding:120px 0;text-align:center;color:var(--soft)}
+
+  footer{border-top:1px solid rgba(246,241,231,.14);padding:26px 0;font-size:.85rem;color:var(--soft)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  @media (max-width:640px){
+    .bar nav{gap:14px;font-size:.84rem}
+    .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+    .nav-btn{display:none}
+    .rtitle{font-size:1.1rem}
+  }
+  @media (prefers-reduced-motion:reduce){.cover{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><b>클</b>숲 · 지난 호</a>
+    <nav><a href="../index.html">클숲 목차</a><a href="index.html">책장</a><a href="../../index.html">행궁미디어문학 홈</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="app"></div>
+</main>
+
+<footer>
+  <div class="wrap"><span>행궁문학산책 · 행궁미디어문학 웹진 지난 호</span><span>ⓒ 행궁미디어문학. 글과 사진의 저작권은 필자와 촬영자에게 있습니다.</span></div>
+</footer>
+
+<script src="issues.js"></script>
+<script src="page-flip.js"></script>
+<script>
+{
+  const issues = window.ARCHIVE || [];
+  const app = document.getElementById('app');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pageSrc = (it, i) => it.id + '/p-' + String(i).padStart(2, '0') + '.jpg';
+  let flip = null;
+
+  function shelf() {
+    document.title = '지난 호 · 행궁문학산책 | 클숲';
+    app.innerHTML = '<div class="shelf-head"><p class="eyebrow">ARCHIVE</p><h1>지난 호 · 행궁문학산책</h1>' +
+      '<p>클숲 이전에 펴낸 행궁미디어문학 웹진입니다. 표지를 누르면 책장을 넘기듯 읽을 수 있어요.</p></div>' +
+      '<div class="shelf">' + issues.map(it =>
+        '<a class="book" href="#' + esc(it.id) + '"><div class="cover"><img src="' + pageSrc(it, 1) + '" alt="행궁문학산책 ' + esc(it.title) + ' 표지" loading="lazy"></div>' +
+        '<div class="ledge"></div><div class="meta"><span class="no">' + esc(it.no) + '</span><span class="ttl">' + esc(it.title) + '</span>' +
+        '<span class="pg">' + esc(it.pages) + '쪽</span><br><span class="open">펼쳐 보기 →</span></div></a>').join('') + '</div>';
+  }
+
+  function reader(it) {
+    document.title = '행궁문학산책 ' + it.title + ' | 클숲';
+    app.innerHTML = '<section class="reader">' +
+      '<div class="rtop"><h1 class="rtitle"><small>' + esc(it.no) + '</small>행궁문학산책 ' + esc(it.title) + '</h1>' +
+      '<div class="tools"><a class="tbtn" href="index.html">← 책장으로</a>' +
+      '</div></div>' +
+      '<div class="stage" id="stage"><button class="nav-btn prev" id="prev" type="button" aria-label="이전 쪽"></button>' +
+      '<div id="book"><p class="loading">책을 펼치는 중…</p></div>' +
+      '<button class="nav-btn next" id="next" type="button" aria-label="다음 쪽"></button></div>' +
+      '<p class="counter"><input id="go" type="number" min="1" max="' + it.pages + '" value="1" aria-label="쪽 번호"> / ' + it.pages + '쪽</p>' +
+      '<p class="hint">모서리를 끌거나 화살표 키(← →)로 넘겨요</p></section>';
+
+    const probe = new Image();
+    probe.onload = () => build(it, probe.naturalWidth / probe.naturalHeight);
+    probe.onerror = () => { document.getElementById('book').innerHTML = '<p class="loading">책을 불러오지 못했어요.</p>'; };
+    probe.src = pageSrc(it, 1);
+  }
+
+  function build(it, ratio) {
+    const book = document.getElementById('book');
+    book.innerHTML = '';
+    for (let i = 1; i <= it.pages; i++) {
+      const d = document.createElement('div');
+      d.className = 'page';
+      if (i === 1 || i === it.pages) d.setAttribute('data-density', 'hard');
+      d.innerHTML = '<img src="' + pageSrc(it, i) + '" alt="' + i + '쪽" loading="' + (i <= 4 ? 'eager' : 'lazy') + '" decoding="async" draggable="false">';
+      book.appendChild(d);
+    }
+    // 화면 높이와 너비에 맞춰 쪽 크기를 정함 (넓으면 두 쪽 펼침, 좁으면 한 쪽)
+    const stage = document.getElementById('stage');
+    const portrait = stage.clientWidth < 720;
+    const availW = stage.clientWidth - (portrait ? 0 : 120);
+    const availH = Math.max(360, innerHeight - (portrait ? 250 : 230));
+    const pw = Math.floor(Math.min(portrait ? availW : availW / 2, availH * ratio));
+    const ph = Math.floor(pw / ratio);
+    flip = new St.PageFlip(book, {
+      width: pw, height: ph, size: 'fixed',
+      showCover: true, usePortrait: portrait, mobileScrollSupport: false, maxShadowOpacity: .45, flippingTime: 700
+    });
+    flip.loadFromHTML(book.querySelectorAll('.page'));
+    const go = document.getElementById('go');
+    flip.on('flip', e => { go.value = e.data + 1; });
+    document.getElementById('prev').onclick = () => flip.flipPrev();
+    document.getElementById('next').onclick = () => flip.flipNext();
+    go.addEventListener('change', () => {
+      const n = Math.max(1, Math.min(it.pages, parseInt(go.value, 10) || 1));
+      go.value = n; flip.turnToPage(n - 1);
+    });
+  }
+
+  // 쪽 그림의 오른쪽 클릭·끌어 저장을 막음
+  app.addEventListener('contextmenu', e => { if (e.target.closest('#book, .cover')) e.preventDefault(); });
+  addEventListener('keydown', e => {
+    if (!flip || e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') flip.flipNext();
+    if (e.key === 'ArrowLeft') flip.flipPrev();
+  });
+
+  function route() {
+    const id = location.hash.slice(1);
+    const it = issues.find(x => x.id === id);
+    if (flip) { location.reload(); return; }
+    if (it) reader(it); else shelf();
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+  // 창 크기가 크게 바뀌면 책을 다시 맞춤
+  let lastW = innerWidth, rt = null;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { if (flip && Math.abs(innerWidth - lastW) > 80) location.reload(); }, 400);
+  });
+  route();
+}
+</script>
+</body>
+</html>

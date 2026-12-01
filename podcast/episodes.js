@@ -9,7 +9,9 @@ window.PODCAST = [
   { ep: 9,  id: "pjy2PMDSUSE", title: "김진화 편 · 해금" },
   { ep: 8,  id: "pvKLD7IDnao", title: "신재정 편 · 선인장 · 고저스플라워농장" },
   { ep: 7,  id: "_-GyQ9qGpOE", title: "송소영 편" },
+  { ep: 6,  id: "6M9J-EUT-5k", title: "채찬석 편" },
   { ep: 5,  id: "TSvpSGnvV1o", title: "임화자 편" },
+  { ep: 4,  id: "UaCdzWK4wOU", title: "목경화 편" },
   { ep: 3,  id: "5f-tu98P2jI", title: "황병숙 편" },
   { ep: 2,  id: "Y4vdofmDCNc", title: "추석특집 김훈동 편" },
   { ep: 1,  id: "wI-Mh1nHGfE", title: "신진호 편" }

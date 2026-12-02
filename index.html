@@ -490,7 +490,7 @@
   requestAnimationFrame(frame);
 })();
 </script>
-<script src="podcast/episodes.js"></script>
+<script>document.write('<script src="podcast/episodes.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 {
   const eps = (window.PODCAST || []).slice().sort((a, b) => b.ep - a.ep);
@@ -503,7 +503,7 @@
   }
 }
 </script>
-<script src="news/posts.js"></script>
+<script>document.write('<script src="news/posts.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 {
   const posts = (window.NEWS || []).slice(0, 3);

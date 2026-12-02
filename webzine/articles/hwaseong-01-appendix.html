@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부록 · AI와 머리를 맞대다 – 방화수류정 편 | 클숲</title>
+<meta name="description" content="클숲 'AI와 함께 걸어보는 수원화성' 1화 부록. 방화수류정 온돌의 아궁이를 두고 여러 AI와 나눈 문답을 모았습니다.">
+<meta name="robots" content="noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1f3a35; --hanji:#f6f1e7; --paper:#fbf8f2; --ink:#2b2a28; --soft:#6b665e;
+    --accent:#8a4f2a; --line:rgba(43,42,40,.14);
+    --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html,body{height:100%}
+  body{font-family:var(--sans);color:var(--ink);background:var(--hanji);line-height:1.7;word-break:keep-all;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px;width:100%}
+
+  header{background:var(--forest);color:var(--hanji)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.1rem}
+  .brand b{color:#eef25a}
+  .bar nav{display:flex;gap:18px;font-size:.88rem;opacity:.85}
+  .bar nav a:hover{color:#eef25a}
+  main{flex:1}
+
+  .head{padding:48px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+  .eyebrow{font-size:.8rem;letter-spacing:.22em;color:var(--accent);font-weight:700;margin-bottom:10px}
+  .head h1{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.3}
+  .head p{margin-top:10px;color:var(--soft);max-width:640px}
+  .back{display:inline-block;margin-top:16px;font-size:.9rem;color:var(--accent);border-bottom:1px solid currentColor}
+
+  .tools{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 0;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-bottom:24px}
+  .counter{font-size:.9rem;color:var(--soft);font-variant-numeric:tabular-nums}
+  .zoom{display:flex;gap:6px}
+  .zoom button{min-width:40px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:.88rem}
+  .zoom button:hover{border-color:var(--accent);color:var(--accent)}
+
+  .pages{display:flex;flex-direction:column;align-items:center;gap:22px;padding-bottom:40px}
+  .pg{position:relative;width:100%;max-width:var(--pw,860px);background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06),0 12px 30px rgba(0,0,0,.08)}
+  .pg img{display:block;width:100%;height:auto;aspect-ratio:1400/1979;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+  .pg::after{content:"";position:absolute;inset:0}
+  .pg .no{position:absolute;right:-44px;bottom:4px;font-size:.78rem;color:var(--soft)}
+
+  .end{text-align:center;padding:10px 0 50px}
+  .end a{display:inline-block;padding:10px 22px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:.92rem}
+  .end a:hover{background:var(--accent);color:#fff}
+
+  footer{border-top:1px solid var(--line);padding:24px 0;font-size:.84rem;color:var(--soft)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+  @media (max-width:1000px){.pg .no{display:none}}
+  @media (max-width:640px){.zoom{display:none}.wrap{padding:0 12px}.bar nav{gap:12px;font-size:.82rem}.pages{gap:14px}}
+  @media print{body{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><b>클</b>숲</a>
+    <nav><a href="hwaseong-01.html">1화 기사</a><a href="../index.html">클숲 목차</a><a href="../../index.html">행궁미디어문학 홈</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">부록 · AI와 함께 걸어보는 수원화성 1화</p>
+      <h1>AI와 머리를 맞대다 – 방화수류정 편</h1>
+      <p>방화수류정 2층 온돌의 아궁이를 두고 챗GPT·제미나이·클로드와 나눈 문답의 일부입니다. 기사와 함께 읽어 보세요.</p>
+      <a class="back" href="hwaseong-01.html">← 1화 기사로 돌아가기</a>
+    </div>
+
+    <div class="tools">
+      <span class="counter" id="counter">1 / 11쪽</span>
+      <div class="zoom" role="group" aria-label="크기 조절">
+        <button type="button" id="zout" aria-label="작게">−</button>
+        <button type="button" id="zreset">기본</button>
+        <button type="button" id="zin" aria-label="크게">+</button>
+      </div>
+    </div>
+
+    <div class="pages" id="pages"></div>
+
+    <div class="end"><a href="hwaseong-01.html">← 1화 기사로 돌아가기</a></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>클숲 · 행궁미디어문학 웹진</span><span>ⓒ 행궁미디어문학. 부록의 글과 그림은 무단 복제·배포를 금합니다. (문의: mediamunhak@naver.com)</span></div>
+</footer>
+
+<script>
+{
+  const N = 11, dir = 'appendix/hwaseong-01/';
+  const box = document.getElementById('pages');
+  for (let i = 1; i <= N; i++) {
+    const n = String(i).padStart(2, '0');
+    const d = document.createElement('div');
+    d.className = 'pg'; d.dataset.n = i;
+    d.innerHTML = '<img src="' + dir + 'p-' + n + '.jpg?v=1" alt="부록 ' + i + '쪽" loading="' + (i <= 2 ? 'eager' : 'lazy') + '" decoding="async" draggable="false"><span class="no">' + i + '</span>';
+    box.appendChild(d);
+  }
+  // 오른쪽 클릭·끌기·인쇄 단축키 막기 (화면에서만 보기)
+  box.addEventListener('contextmenu', e => e.preventDefault());
+  box.addEventListener('dragstart', e => e.preventDefault());
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 's')) e.preventDefault();
+  });
+  // 지금 보는 쪽 번호
+  const counter = document.getElementById('counter');
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting) counter.textContent = en.target.dataset.n + ' / ' + N + '쪽'; });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  box.querySelectorAll('.pg').forEach(p => io.observe(p));
+  // 크기 조절
+  let w = 860;
+  const set = v => { w = Math.max(560, Math.min(1400, v)); document.documentElement.style.setProperty('--pw', w + 'px'); };
+  document.getElementById('zin').onclick = () => set(w + 140);
+  document.getElementById('zout').onclick = () => set(w - 140);
+  document.getElementById('zreset').onclick = () => set(860);
+}
+</script>
+</body>
+</html>

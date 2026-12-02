@@ -136,7 +136,7 @@
   </div>
 </footer>
 
-<script src="episodes.js"></script>
+<script>document.write('<script src="episodes.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 {
   const list = (window.PODCAST || []).slice().sort((a, b) => b.ep - a.ep);

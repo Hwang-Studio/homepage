@@ -97,7 +97,7 @@
 
 </div>
 
-<script src="articles.js"></script>
+<script>document.write('<script src="articles.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
   var data = window.KLSOOP || {articles:[]};
@@ -165,7 +165,7 @@
   });
 })();
 </script>
-<script src="archive/issues.js"></script>
+<script>document.write('<script src="archive/issues.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 {
   const box = document.getElementById('archList');

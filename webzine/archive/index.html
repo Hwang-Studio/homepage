@@ -64,6 +64,9 @@
   .tools{display:flex;flex-wrap:wrap;gap:8px}
   .tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid rgba(246,241,231,.3);border-radius:999px;background:rgba(0,0,0,.15);font-size:.88rem}
   .tbtn:hover{border-color:var(--kl);color:var(--kl)}
+  .pcnote{margin-top:12px;font-size:.88rem;color:var(--moon)}
+  .rnote{width:100%;margin:-8px 0 14px;font-size:.84rem}
+  .reader:fullscreen .rnote,.reader:-webkit-full-screen .rnote{display:none}
   .stage{position:relative;width:100%;display:flex;justify-content:center}
   #book{margin:0 auto}
   .page{background:#fff}
@@ -84,24 +87,11 @@
   /* 전체 화면 */
   .reader:fullscreen,.reader:-webkit-full-screen{background:radial-gradient(ellipse at 50% 0%,#2c4f48 0%,var(--forest) 40%,var(--deep) 100%);padding:14px 24px;justify-content:center;overflow:hidden}
   .reader:fullscreen .hint,.reader:-webkit-full-screen .hint{display:none}
-  /* 확대해서 보기 */
-  .zoom{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#0b1714}
-  .zbar{background:#0f201d}
-  .zoom[hidden]{display:none}
-  .zbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 16px;border-bottom:1px solid rgba(246,241,231,.14)}
-  .zbar .zinfo{font-size:.92rem;color:var(--soft);font-variant-numeric:tabular-nums}
-  .zbar .tools{gap:6px}
-  .zbar .tbtn{min-height:38px;padding:0 13px}
-  .zview{flex:1;overflow:auto;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  .zview.drag{cursor:grabbing}
-  .zview .zin{padding:20px;width:max-content;min-width:100%;display:flex;justify-content:center}
-  .zview img{display:block;max-width:none;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   @media (max-width:640px){
     .bar nav{gap:14px;font-size:.84rem}
     .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
     .nav-btn{display:none}
     .rtitle{font-size:1.1rem}
-    .zbar{padding:8px 10px}.zbar .tbtn{min-height:34px;padding:0 10px;font-size:.82rem}
   }
   @media (prefers-reduced-motion:reduce){.cover{transition:none}}
 </style>
@@ -155,61 +145,11 @@
   }
   document.addEventListener('fullscreenchange', onFS);
   document.addEventListener('webkitfullscreenchange', onFS);
-  // 확대해서 보기: 한 쪽씩 크게, 끌어서 옮겨 보기
-  function setupZoom(it) {
-    const box = document.getElementById('zoom'), view = document.getElementById('zview'), img = document.getElementById('zimg'), info = document.getElementById('zinfo');
-    let n = 1, scale = 0; // 0 = 화면 맞춤(너비)
-    const fitW = () => Math.min(view.clientWidth - 40, 1000);
-    function size() {
-      const w = scale ? Math.round(1000 * scale) : fitW();
-      img.style.width = w + 'px';
-      document.getElementById('zfit').textContent = scale ? Math.round(scale * 100) + '%' : '화면 맞춤';
-    }
-    function show(k) {
-      n = Math.max(1, Math.min(it.pages, k));
-      img.onerror = () => { img.onerror = null; img.src = pageSrc(it, n); };
-      img.src = it.id + '/hd/p-' + String(n).padStart(2, '0') + '.jpg'; img.alt = n + '쪽';
-      info.textContent = n + ' / ' + it.pages + '쪽';
-      view.scrollTo(0, 0); size();
-    }
-    function open() {
-      const i = flip ? flip.getCurrentPageIndex() + 1 : 1;
-      if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      box.hidden = false; document.body.style.overflow = 'hidden'; show(i);
-      document.getElementById('zclose').focus();
-    }
-    function close() {
-      box.hidden = true; document.body.style.overflow = '';
-      if (flip && n - 1 !== flip.getCurrentPageIndex()) { flip.turnToPage(n - 1); document.getElementById('go').value = n; }
-    }
-    const steps = [0.8, 1, 1.25, 1.5, 2];
-    const curScale = () => scale || fitW() / 1000;
-    document.getElementById('zoomBtn').onclick = open;
-    document.getElementById('zclose').onclick = close;
-    document.getElementById('zprev').onclick = () => show(n - 1);
-    document.getElementById('znext').onclick = () => show(n + 1);
-    document.getElementById('zinc').onclick = () => { const c = curScale(); scale = steps.find(v => v > c + 0.01) || 2; size(); };
-    document.getElementById('zout').onclick = () => { const c = curScale(); scale = [...steps].reverse().find(v => v < c - 0.01) || 0.6; size(); };
-    document.getElementById('zfit').onclick = () => { scale = 0; size(); };
-    addEventListener('resize', () => { if (!box.hidden && !scale) size(); });
-    // 마우스로 끌어서 옮기기
-    let sx, sy, sl, st, down = false;
-    view.addEventListener('mousedown', e => { down = true; sx = e.clientX; sy = e.clientY; sl = view.scrollLeft; st = view.scrollTop; view.classList.add('drag'); e.preventDefault(); });
-    addEventListener('mouseup', () => { down = false; view.classList.remove('drag'); });
-    addEventListener('mousemove', e => { if (down) { view.scrollLeft = sl - (e.clientX - sx); view.scrollTop = st - (e.clientY - sy); } });
-    view.addEventListener('contextmenu', e => e.preventDefault());
-    box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-    box._keys = e => {
-      if (box.hidden) return false;
-      if (e.key === 'ArrowRight') show(n + 1); else if (e.key === 'ArrowLeft') show(n - 1); else if (e.key === 'Escape') close();
-      return true;
-    };
-  }
 
   function shelf() {
     document.title = '지난 호 · 행궁문학산책 | 클숲';
     app.innerHTML = '<div class="shelf-head"><p class="eyebrow">ARCHIVE</p><h1>지난 호 · 행궁문학산책</h1>' +
-      '<p>클숲 이전에 펴낸 행궁미디어문학 웹진입니다. 표지를 누르면 책장을 넘기듯 읽을 수 있어요.</p></div>' +
+      '<p>클숲 이전에 펴낸 행궁미디어문학 웹진입니다. 표지를 누르면 책장을 넘기듯 읽을 수 있어요.</p><p class="pcnote">💻 PC 화면에서 더 선명하게 보실 수 있습니다.</p></div>' +
       '<div class="shelf">' + issues.map(it =>
         '<a class="book" href="#' + esc(it.id) + '"><div class="cover"><img src="' + pageSrc(it, 1) + '" alt="행궁문학산책 ' + esc(it.title) + ' 표지" loading="lazy"></div>' +
         '<div class="ledge"></div><div class="meta"><span class="no">' + esc(it.no) + '</span><span class="ttl">' + esc(it.title) + '</span>' +
@@ -220,22 +160,17 @@
     document.title = '행궁문학산책 ' + it.title + ' | 클숲';
     app.innerHTML = '<section class="reader">' +
       '<div class="rtop"><h1 class="rtitle"><small>' + esc(it.no) + '</small>행궁문학산책 ' + esc(it.title) + '</h1>' +
-      '<div class="tools"><button class="tbtn" id="zoomBtn" type="button">🔍 확대해서 보기</button>' +
+      '<div class="tools">' +
       (fsOK ? '<button class="tbtn" id="fsBtn" type="button">⛶ 전체 화면</button>' : '') +
       '<a class="tbtn" href="index.html">← 책장으로</a>' +
       '</div></div>' +
+      '<p class="pcnote rnote">💻 PC 화면에서 더 선명하게 보실 수 있습니다.</p>' +
       '<div class="stage" id="stage"><button class="nav-btn prev" id="prev" type="button" aria-label="이전 쪽"></button>' +
       '<div id="book"><p class="loading">책을 펼치는 중…</p></div>' +
       '<button class="nav-btn next" id="next" type="button" aria-label="다음 쪽"></button></div>' +
       '<p class="counter"><input id="go" type="number" min="1" max="' + it.pages + '" value="1" aria-label="쪽 번호"> / ' + it.pages + '쪽</p>' +
-      '<p class="hint">모서리를 끌거나 화살표 키(← →)로 넘겨요 · 글씨가 작으면 [확대해서 보기]를 눌러요</p></section>' +
-      '<div class="zoom" id="zoom" hidden role="dialog" aria-label="확대해서 보기"><div class="zbar"><span class="zinfo" id="zinfo"></span>' +
-      '<div class="tools"><button class="tbtn" id="zprev" type="button">‹ 앞 쪽</button><button class="tbtn" id="znext" type="button">뒤 쪽 ›</button>' +
-      '<button class="tbtn" id="zout" type="button" aria-label="작게">−</button><button class="tbtn" id="zfit" type="button">화면 맞춤</button><button class="tbtn" id="zinc" type="button" aria-label="크게">+</button>' +
-      '<button class="tbtn" id="zclose" type="button">✕ 닫기</button></div></div>' +
-      '<div class="zview" id="zview"><div class="zin"><img id="zimg" alt="" draggable="false"></div></div></div>';
+      '<p class="hint">모서리를 끌거나 화살표 키(← →)로 넘겨요</p></section>';
     cur = it;
-    setupZoom(it);
     const fsBtn = document.getElementById('fsBtn');
     if (fsBtn) fsBtn.onclick = toggleFS;
 
@@ -284,8 +219,6 @@
   // 쪽 그림의 오른쪽 클릭·끌어 저장을 막음
   app.addEventListener('contextmenu', e => { if (e.target.closest('#book, .cover')) e.preventDefault(); });
   addEventListener('keydown', e => {
-    const z = document.getElementById('zoom');
-    if (z && z._keys && z._keys(e)) return;
     if (!flip || e.target.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight') flip.flipNext();
     if (e.key === 'ArrowLeft') flip.flipPrev();

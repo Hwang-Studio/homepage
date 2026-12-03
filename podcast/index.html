@@ -45,7 +45,10 @@
   @keyframes tw{50%{opacity:.15}}
   .hero .wrap{position:relative;z-index:2}
   .eyebrow{font-size:.82rem;letter-spacing:.3em;color:var(--moon);margin-bottom:14px}
-  .hero h1{font-family:var(--serif);font-size:clamp(2.3rem,5.6vw,3.6rem);line-height:1.2;margin-bottom:14px}
+  .hero h1{font-family:var(--serif);font-size:clamp(2.3rem,5.6vw,3.6rem);line-height:1.2;margin:0}
+  .titlerow{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:22px;row-gap:6px;margin-bottom:14px}
+  .hosts{font-size:1rem;color:rgba(246,241,231,.82);letter-spacing:.02em}
+  .hosts b{color:var(--moon);font-weight:500;margin-right:6px}
   .hero .sub{color:rgba(246,241,231,.85);font-size:1.05rem;max-width:560px}
   .hero .ch{margin-top:6px;font-size:.9rem;color:rgba(246,241,231,.6)}
 
@@ -115,7 +118,10 @@
   <div class="stars" id="stars"></div>
   <div class="wrap">
     <p class="eyebrow">PODCAST</p>
-    <h1>별빛낭독달빛톡톡</h1>
+    <div class="titlerow">
+      <h1>별빛낭독달빛톡톡</h1>
+      <p class="hosts"><b>진행자</b>별빛 최미란, 달빛 선희석</p>
+    </div>
     <p class="sub">지역 작가를 모시고 문학과 삶에 대해 이야기를 나누는 팟캐스트입니다.</p>
     <p class="ch">미디어문학TV · 유튜브 · <b class="total" id="total"></b></p>
     <div class="latest" id="latest"></div>

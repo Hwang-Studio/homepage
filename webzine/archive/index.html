@@ -120,7 +120,7 @@
   const issues = window.ARCHIVE || [];
   const app = document.getElementById('app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const pageSrc = (it, i) => it.id + '/p-' + String(i).padStart(2, '0') + '.jpg';
+  const pageSrc = (it, i) => it.id + '/p-' + String(i).padStart(2, '0') + '.jpg?v=2';
   let flip = null, cur = null, bookRatio = 0.76;
   const rootEl = () => document.querySelector('.reader');
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;

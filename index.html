@@ -531,9 +531,9 @@
 }
 </script>
 <button class="bgm" id="bgm" type="button" aria-pressed="false" aria-label="배경 음악 켜기"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">음악 켜기</span></button>
-<audio id="bgmAudio" src="assets/bgm.mp3" loop preload="auto"></audio>
+<audio id="bgmAudio" src="assets/bgm.mp3?v=2" loop preload="auto"></audio>
 <script>
-/* 배경 음악 「수원 한 컷」: 들어오면 바로 재생을 시도하고,
+/* 배경 음악 「꿈의 모양」: 들어오면 바로 재생을 시도하고,
    브라우저가 막으면 첫 클릭·터치·스크롤 때 시작합니다. 끈 사람은 다음에도 꺼진 채로 둡니다. */
 (function(){
   var a=document.getElementById('bgmAudio'), b=document.getElementById('bgm'), lbl=b.querySelector('.lbl');

@@ -9,16 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  /* 배경 음악 버튼 */
-  .bgm{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(233,217,168,.55);background:rgba(16,30,27,.82);backdrop-filter:blur(6px);color:var(--moon);font:inherit;font-size:.86rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-  .bgm:hover{background:rgba(16,30,27,.95)}
-  .bgm .eq{display:flex;align-items:flex-end;gap:2px;width:16px;height:14px}
-  .bgm .eq i{flex:1;background:var(--moon);height:30%;border-radius:1px}
-  .bgm.on .eq i{animation:eq 1s ease-in-out infinite}
-  .bgm.on .eq i:nth-child(2){animation-delay:-.3s}.bgm.on .eq i:nth-child(3){animation-delay:-.6s}
-  @keyframes eq{0%,100%{height:25%}50%{height:100%}}
-  @media (max-width:640px){.bgm{right:12px;bottom:12px;height:40px;padding:0 13px 0 10px;font-size:.8rem}}
-  @media (prefers-reduced-motion:reduce){.bgm.on .eq i{animation:none;height:70%}}
   :root{
     --hanji:#f6f1e7; --hanji-deep:#ece4d3;
     --ink:#2b2a28; --ink-soft:#5d5a54;
@@ -529,31 +519,6 @@
       '<span class="date">' + esc(p.date || '') + '</span></li>').join('');
   }
 }
-</script>
-<button class="bgm" id="bgm" type="button" aria-pressed="false" aria-label="배경 음악 켜기"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">음악 켜기</span></button>
-<audio id="bgmAudio" src="assets/bgm.mp3?v=2" loop preload="auto"></audio>
-<script>
-/* 배경 음악 「꿈의 모양」: 들어오면 바로 재생을 시도하고,
-   브라우저가 막으면 첫 클릭·터치·스크롤 때 시작합니다. 끈 사람은 다음에도 꺼진 채로 둡니다. */
-(function(){
-  var a=document.getElementById('bgmAudio'), b=document.getElementById('bgm'), lbl=b.querySelector('.lbl');
-  var KEY='mm-bgm-off', off=false;
-  try{ off = localStorage.getItem(KEY)==='1'; }catch(e){}
-  a.volume=0;
-  function ui(on){ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); lbl.textContent=on?'음악 끄기':'음악 켜기'; b.setAttribute('aria-label',on?'배경 음악 끄기':'배경 음악 켜기'); }
-  function fade(to){ clearInterval(a._f); a._f=setInterval(function(){ var v=a.volume+(to>a.volume?.04:-.04); if((to>a.volume&&v>=to)||(to<a.volume&&v<=to)){v=to;clearInterval(a._f); if(to===0)a.pause();} a.volume=Math.max(0,Math.min(1,v)); },60); }
-  function play(){ var p=a.play(); if(p&&p.then){ p.then(function(){ ui(true); fade(.45); unhook(); }).catch(function(){ ui(false); }); } }
-  function stop(){ fade(0); ui(false); }
-  var evs=['pointerdown','keydown','touchstart','scroll'];
-  function first(e){ if(e && e.target && e.target.closest && e.target.closest('#bgm')) return; if(!off && a.paused) play(); }
-  function unhook(){ evs.forEach(function(t){ removeEventListener(t,first,true); }); }
-  b.addEventListener('click',function(){
-    if(a.paused || b.getAttribute('aria-pressed')!=='true'){ off=false; try{localStorage.removeItem(KEY);}catch(e){} play(); }
-    else { off=true; try{localStorage.setItem(KEY,'1');}catch(e){} stop(); }
-  });
-  ui(false);
-  if(!off){ play(); evs.forEach(function(t){ addEventListener(t,first,{capture:true,passive:true}); }); }
-})();
 </script>
 </body>
 </html>

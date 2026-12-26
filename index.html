@@ -62,6 +62,46 @@
   @keyframes fd{to{opacity:1;transform:none}}
   .hero.static .moon,.hero.static .ch,.hero.static .fade{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
 
+
+  /* 연말연시 대문 (12월 15일 ~ 1월 31일에 저절로 켜짐) */
+  .ny-only{display:none}
+  .hero.ny .ny-only{display:block}
+  .hero.ny .ny-off{display:none}
+  #fw{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .ny-year{position:absolute;right:calc(11% + 150px);top:12%;z-index:1;font-family:var(--serif);font-weight:700;line-height:1;
+    font-size:clamp(5rem,11vw,9.5rem);letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(233,217,168,.4);
+    background:linear-gradient(180deg,rgba(233,217,168,.32),rgba(233,217,168,.04) 90%);-webkit-background-clip:text;background-clip:text;
+    pointer-events:none;user-select:none;opacity:0;animation:fd 2.4s ease 1.2s forwards}
+  .ny-badge{display:inline-flex!important;align-items:center;gap:10px;margin-bottom:22px;padding:7px 16px;border:1px solid rgba(233,217,168,.45);border-radius:999px;
+    font-size:.86rem;letter-spacing:.08em;color:var(--moon);background:rgba(29,35,64,.35);backdrop-filter:blur(4px)}
+  .ny-badge b{color:#f0b9a4;font-weight:500}
+  .hero:not(.ny) .ny-badge{display:none!important}
+  /* 새해 타이포그래피 */
+  .hero.ny .wrap::before{content:"";position:absolute;left:-6%;top:-14%;width:min(780px,96%);height:128%;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(20,24,46,.7),rgba(20,24,46,.35) 55%,rgba(20,24,46,0))}
+  .nytype{margin-bottom:38px}
+  .nytype .tl{font-family:var(--serif);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(10,12,30,.65)}
+  .nytype .tl-s{font-size:clamp(1.15rem,2.3vw,1.6rem);font-weight:400;color:rgba(246,241,231,.92);letter-spacing:.04em;margin-bottom:8px}
+  .nytype .tl-xl{font-size:clamp(3.4rem,9vw,7.2rem);
+    background:linear-gradient(100deg,#f7ecc8 0%,#e9d9a8 35%,#fff7de 50%,#e1c98a 65%,#f7ecc8 100%);background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+}
+  .nytype .tl-l{font-size:clamp(2rem,5.2vw,4.1rem);color:var(--hanji);margin-top:6px}
+  .nytype .tl-l em{font-style:normal;display:inline-block;color:#f0b9a4;text-shadow:0 0 26px rgba(240,140,110,.55)}
+  .nytype .c{display:inline-block;opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(8px);animation:tc .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .nytype .tl-xl{clip-path:inset(-10% 100% -20% 0);animation:wipe 1.8s cubic-bezier(.6,.1,.2,1) 2s forwards,shine 7s linear 4s infinite}
+  @keyframes wipe{to{clip-path:inset(-10% -5% -20% 0)}}
+  @keyframes tc{to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes shine{from{background-position:120% 0}to{background-position:-100% 0}}
+  .nysign{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:.98rem;letter-spacing:.12em;color:var(--moon)}
+  .nysign span{display:block;width:44px;height:1px;background:var(--moon)}
+  .hero.static .nytype .c{animation:none;opacity:1;transform:none;filter:none}
+  .hero.static .nytype .tl-xl{animation:none;clip-path:none}
+  .ny-greet{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.75;color:rgba(246,241,231,.92);margin-bottom:40px}
+  .ny-greet strong{color:var(--moon);font-weight:700}
+  .hero.static .ny-year{animation:none;opacity:1}
+  @media (max-width:640px){.ny-year{right:auto;left:6%;top:12%;font-size:5.2rem}.ny-badge{font-size:.78rem;padding:6px 13px}}
+
   section{padding:110px 0}
   .sec-label{font-size:.8rem;letter-spacing:.28em;color:var(--dancheong);margin-bottom:12px}
   h2{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.45;margin-bottom:22px}
@@ -208,10 +248,19 @@
 <section class="hero">
   <div class="moon"></div>
   <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fw" class="ny-only" aria-hidden="true"></canvas>
+  <p class="ny-year ny-only" aria-hidden="true">2027</p>
   <div class="wrap">
-    <p class="eyebrow fade" style="animation-delay:3s">HAENGGUNG MEDIA LITERATURE</p>
-    <h1 id="title">행궁미디어문학</h1>
-    <p class="tagline fade" style="animation-delay:4.7s">오래된 이야기와 새로운 기술이 함께 자라는 곳</p>
+    <p class="ny-badge fade" style="animation-delay:2.4s">2027 정미년 <b>붉은 양의 해</b></p>
+    <p class="eyebrow fade ny-off" style="animation-delay:3s">HAENGGUNG MEDIA LITERATURE</p>
+    <h1 id="title" class="ny-off">행궁미디어문학</h1>
+    <p class="tagline fade ny-off" style="animation-delay:4.7s">오래된 이야기와 새로운 기술이 함께 자라는 곳</p>
+    <div class="nytype ny-only" role="heading" aria-level="1" aria-label="지난 한 해 함께해 주셔서 고맙습니다. 2027년 새해 복 많이 받으세요. 행궁미디어문학 드림">
+      <p class="tl tl-s" aria-hidden="true">지난 한 해, 함께해 주셔서</p>
+      <p class="tl tl-xl" aria-hidden="true">고맙습니다</p>
+      <p class="tl tl-l" aria-hidden="true">새해 <em>福</em> 많이 받으세요</p>
+      <p class="nysign fade" style="animation-delay:4.6s" aria-hidden="true"><span></span>행궁미디어문학 드림</p>
+    </div>
     <a href="#klsoop" class="btn fade" style="animation-delay:5.4s">둘러보기</a>
   </div>
 </section>
@@ -519,6 +568,58 @@
       '<span class="date">' + esc(p.date || '') + '</span></li>').join('');
   }
 }
+
+// 연말연시 대문: 12월 15일 ~ 1월 31일에만 켜지고, 그 밖에는 평소 대문으로 돌아갑니다. (주소 끝에 ?ny=1 을 붙이면 미리보기)
+(function(){
+  const hero=document.querySelector('.hero'), d=new Date(), m=d.getMonth()+1, day=d.getDate();
+  const q=new URLSearchParams(location.search).get('ny');
+  const on = q==='1' || (q!=='0' && ((m===12&&day>=15)||(m===1)));
+  if(!on) return;
+  hero.classList.add('ny');
+
+  // 새해 문구를 한 글자씩 (큰 '고맙습니다'는 금빛으로 스르르 펼쳐짐)
+  document.querySelectorAll('.nytype .tl').forEach((el,li)=>{
+    if(el.classList.contains('tl-xl')) return;
+    const base=li===0?1.3:3.0; let i=0;
+    const nodes=[...el.childNodes]; el.textContent='';
+    nodes.forEach(nd=>{
+      const wrap=nd.nodeType===1?nd.cloneNode(false):null;
+      [...nd.textContent].forEach(ch=>{const sp=document.createElement('span');sp.className='c';sp.textContent=ch===' '?'\u00a0':ch;sp.style.animationDelay=(base+(i++)*.07)+'s';(wrap||el).appendChild(sp);});
+      if(wrap) el.appendChild(wrap);
+    });
+  });
+  const cv=document.getElementById('fw'), ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  const cols=['#f3e3b0','#e9d9a8','#f0b9a4','#d9774f','#fff6dc'];
+  let W,H,parts=[],next=performance.now()+5200,vis=true;
+  function size(){const r=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);}
+  size(); addEventListener('resize',size);
+  function burst(){
+    const narrow=W<700;
+    const x=narrow? W*(.25+Math.random()*.5) : W*(.52+Math.random()*.4);
+    const y=H*(narrow? .1+Math.random()*.16 : .12+Math.random()*.3);
+    const c=cols[Math.random()*cols.length|0], n=narrow?46:70, sp=(narrow?2.2:3)+Math.random()*1.2;
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.random()*.08, v=sp*(.55+Math.random()*.45);
+      parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,dec:.009+Math.random()*.006,c,px:x,py:y});}
+  }
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(!vis) return;
+    ctx.clearRect(0,0,W,H);
+    if(t>next){burst(); if(Math.random()<.35) setTimeout(burst,380); next=t+2600+Math.random()*2600;}
+    ctx.lineCap='round';
+    for(let i=parts.length-1;i>=0;i--){const p=parts[i];
+      p.px=p.x;p.py=p.y; p.vx*=.985; p.vy=p.vy*.985+.035; p.x+=p.vx; p.y+=p.vy; p.life-=p.dec;
+      if(p.life<=0){parts.splice(i,1);continue;}
+      ctx.globalAlpha=Math.min(1,p.life*1.2); ctx.strokeStyle=p.c; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(p.px-(p.vx*2.2),p.py-(p.vy*2.2)); ctx.lineTo(p.x,p.y); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>

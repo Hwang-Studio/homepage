@@ -164,6 +164,14 @@
   .g-head p{color:var(--ink-soft);font-size:.93rem}
   .g-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .g-cards .card{grid-column:auto}
+  .share-card{grid-column:span 2!important;display:flex;flex-direction:column;align-items:flex-start;
+    background:linear-gradient(135deg,var(--hanji) 0%,#f3ead6 100%)}
+  .share-go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:11px 24px;border-radius:2px;
+    background:var(--pine);color:var(--hanji);text-decoration:none;font-size:.92rem;transition:background .2s}
+  .share-go:hover{background:var(--dancheong)}
+  .hero.ny .btn.ny-only{display:inline-block}
+  .btn-gold{background:var(--moon);color:var(--night);margin-right:10px;font-weight:500}
+  .btn-gold:hover{background:#f6ecc6;color:var(--night)}
   .pod-meta{margin-top:14px;font-size:.88rem;color:var(--ink-soft);line-height:1.6}
   .pod-count{display:inline-block;background:var(--dancheong);color:#fff;font-weight:500;font-size:.8rem;padding:2px 10px;border-radius:999px;margin-right:6px}
   .pod-new{display:block;margin-top:6px}
@@ -218,6 +226,7 @@
     .cards{grid-template-columns:1fr}
     .group{grid-template-columns:1fr;gap:22px}
     .g-cards{grid-template-columns:1fr}
+    .share-card{grid-column:auto!important}
     .card,.card.wide{grid-column:auto}
     .news li{grid-template-columns:1fr;gap:4px}
     section{padding:80px 0}
@@ -261,13 +270,14 @@
       <p class="tl tl-l" aria-hidden="true">새해 <em>福</em> 많이 받으세요</p>
       <p class="nysign fade" style="animation-delay:4.6s" aria-hidden="true"><span></span>행궁미디어문학 드림</p>
     </div>
+    <a href="https://play.mediamunhak.com" class="btn btn-gold fade ny-only" style="animation-delay:5.1s" target="_blank" rel="noopener">무료 새해 엽서 받기 →</a>
     <a href="#klsoop" class="btn fade" style="animation-delay:5.4s">둘러보기</a>
   </div>
 </section>
 
 <div class="intro reveal">
   <div class="wrap">
-    <p>수원에서 읽고, 말하고, 만들고, 배웁니다.<br>책과 역사, 예술과 삶의 이야기를 AI와 미디어라는 새 도구로 다시 만나며, 이웃과 함께 천천히 성장합니다.</p>
+    <p>수원에서 읽고, 말하고, 만들고, 배웁니다.<br>책과 역사, 예술과 삶의 이야기를 새롭게 만나며, 이웃과 함께 천천히 성장합니다.</p>
   </div>
 </div>
 
@@ -362,6 +372,18 @@
           <h4>인문학 교육</h4>
           <ul class="card-list"><li>고전과 역사, 철학, 예술 함께 읽기</li><li>일상 글쓰기</li><li>책 읽고 서평 쓰기</li><li>인문학 스터디 소모임</li></ul>
           <a class="more" href="#">교육 안내 · 신청 →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="share">
+      <div class="g-head reveal"><span class="g-en">SHARING</span><h3>행궁미디어문학 나눔터</h3><p>무료로 나누는 것들을 한곳에 모았습니다.</p></div>
+      <div class="g-cards">
+        <article class="card share-card reveal">
+          <span class="tag">FREE · SHARE</span>
+          <h4>누구나, 무료로</h4>
+          <p>행궁미디어문학이 만든 엽서와 자료를 누구나 받아 쓰고 나눌 수 있도록 모아 두었습니다.</p>
+          <a class="share-go" href="https://play.mediamunhak.com" target="_blank" rel="noopener">나눔터 가기 <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
